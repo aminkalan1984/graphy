@@ -177,3 +177,77 @@ test('particle stream generators create deterministic packets and wrap cleanly',
   assert.ok(Math.abs(wrapped - 0.075) < 1e-6);
 });
 
+import {
+  computeAdaptiveQuality,
+  distanceToSegment,
+  stepSpringRelaxation,
+  SpringNodeState,
+} from './graphParticles.ts';
+import {
+  buildMarkdownReport,
+  buildUrlSearch,
+  GUIDED_TOUR_STOPS,
+  matchesUserRole,
+  parseUrlState,
+} from './urlState.ts';
+
+test('distanceToSegment computes closest point and edge hit distance', () => {
+  const hit = distanceToSegment(50, 10, 0, 0, 100, 0);
+  assert.equal(hit.dist, 10);
+  assert.equal(hit.t, 0.5);
+  assert.equal(hit.closestX, 50);
+  assert.equal(hit.closestY, 0);
+});
+
+test('stepSpringRelaxation pulls connected neighbor and relaxes back toward zero', () => {
+  const nodes: Record<string, SpringNodeState> = {
+    a: { ox: 60, oy: 0, vx: 0, vy: 0 },
+    b: { ox: 0, oy: 0, vx: 0, vy: 0 },
+  };
+  const edges = [{ from: 'a', to: 'b' }];
+  for (let i = 0; i < 12; i++) {
+    stepSpringRelaxation(nodes, 'a', edges, 0.016);
+  }
+  assert.ok(nodes.b.ox > 0, 'neighbor should be pulled toward dragged node');
+  const pullPeak = nodes.a.ox;
+  for (let i = 0; i < 120; i++) {
+    stepSpringRelaxation(nodes, null, edges, 0.02);
+  }
+  assert.ok(Math.abs(nodes.a.ox) < pullPeak * 0.2, 'node should relax smoothly toward equilibrium');
+});
+
+test('computeAdaptiveQuality scales ratios dynamically by frame cost and motion level', () => {
+  assert.equal(computeAdaptiveQuality(4, 'full').tier, 'high');
+  assert.equal(computeAdaptiveQuality(14, 'full').tier, 'balanced');
+  assert.equal(computeAdaptiveQuality(25, 'full').tier, 'eco');
+  assert.equal(computeAdaptiveQuality(2, 'off').ambientRatio, 0);
+});
+
+test('URL state sync, role matcher, guided tour, and markdown report work cleanly', () => {
+  const qs = buildUrlSearch({
+    section: 'payments',
+    feature: 'shopify-protect',
+    role: 'developer',
+    growth: true,
+    tourStep: 3,
+  });
+  const parsed = parseUrlState(qs, '#payments');
+  assert.equal(parsed.section, 'payments');
+  assert.equal(parsed.feature, 'shopify-protect');
+  assert.equal(parsed.role, 'developer');
+  assert.equal(parsed.growth, true);
+  assert.equal(parsed.tourStep, 3);
+
+  assert.equal(GUIDED_TOUR_STOPS.length, 10);
+  assert.equal(matchesUserRole('developer', { title: 'CLI', summary: 'API' }, 'developer'), true);
+  assert.equal(matchesUserRole('fulfillment', { title: 'برچسب ارسال', summary: 'گمرک' }, 'developer'), false);
+
+  const md = buildMarkdownReport(
+    [{ sectionNumber: '۰۶', sectionTitle: 'پرداخت‌ها', title: 'Shopify Protect', summary: 'جلوگیری از تقلب' }],
+    'فروشنده و مدیر'
+  );
+  assert.ok(md.includes('Shopify Protect'));
+  assert.ok(md.includes('فروشنده و مدیر'));
+});
+
+

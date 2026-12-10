@@ -27,25 +27,65 @@ interface ShowcaseVisualProps {
 
 export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) => {
   const [mapZoom, setMapZoom] = useState(1);
+  const [mapCategory, setMapCategory] = useState<'all' | 'apparel' | 'beauty' | 'home'>('all');
   const [selectedCity, setSelectedCity] = useState<string>('نیویورک · ۲۴۸٬۴۰۰ دلار');
   const [fraudRange, setFraudRange] = useState<'7d' | '30d' | '90d'>('30d');
+  const [hoveredBarIdx, setHoveredBarIdx] = useState<number | null>(null);
   const [socksAdded, setSocksAdded] = useState(false);
+  const [simStep, setSimStep] = useState<1 | 2 | 3>(1);
+  const [simScenario, setSimScenario] = useState<'express' | 'shipping' | 'onepage'>('express');
   const [simRunCount, setSimRunCount] = useState(0);
   const [trafficSplit, setTrafficSplit] = useState<25 | 50 | 75>(75);
 
-  // 1. Shopify Protect Shield + Interactive Fraud Analytics Chart (Section 06 Payments)
+  // 1. Shopify Protect Shield + Interactive Fraud Analytics Chart with Bar Tooltip (Section 06 Payments)
   if (kind === 'shopify-protect-shield') {
-    const datasets: Record<'7d' | '30d' | '90d', { total: string; delta: string; bars: number[] }> = {
-      '7d': { total: '۹۴۲.۱۰ دلار', delta: '+۲.۸٪', bars: [45, 58, 49, 66, 74, 62, 81] },
-      '30d': { total: '۳٬۰۶۰.۵۰ دلار', delta: '+۴.۰٪', bars: [38, 52, 44, 71, 63, 84, 58, 92, 69, 77, 88, 96] },
-      '90d': { total: '۹٬۸۴۰.۲۰ دلار', delta: '+۶.۴٪', bars: [32, 46, 61, 55, 78, 82, 74, 95, 86, 91, 89, 98] },
+    const datasets: Record<
+      '7d' | '30d' | '90d',
+      { total: string; delta: string; bars: { pct: number; label: string; blockedUsd: string; orders: number; tds: number }[] }
+    > = {
+      '7d': {
+        total: '۹۴۲.۱۰ دلار',
+        delta: '+۲.۸٪',
+        bars: [
+          { pct: 45, label: 'شنبه', blockedUsd: '۹۸ دلار', orders: 4, tds: 2 },
+          { pct: 58, label: 'یکشنبه', blockedUsd: '۱۳۴ دلار', orders: 6, tds: 3 },
+          { pct: 49, label: 'دوشنبه', blockedUsd: '۱۱۲ دلار', orders: 5, tds: 2 },
+          { pct: 66, label: 'سه‌شنبه', blockedUsd: '۱۴۶ دلار', orders: 7, tds: 3 },
+          { pct: 74, label: 'چهارشنبه', blockedUsd: '۱۶۲ دلار', orders: 8, tds: 4 },
+          { pct: 62, label: 'پنج‌شنبه', blockedUsd: '۱۲۸ دلار', orders: 6, tds: 2 },
+          { pct: 81, label: 'جمعه', blockedUsd: '۱۶۲ دلار', orders: 9, tds: 4 },
+        ],
+      },
+      '30d': {
+        total: '۳٬۰۶۰.۵۰ دلار',
+        delta: '+۴.۰٪',
+        bars: [38, 52, 44, 71, 63, 84, 58, 92, 69, 77, 88, 96].map((pct, i) => ({
+          pct,
+          label: `بازه ${i + 1}`,
+          blockedUsd: `${Math.round(pct * 3.8)} دلار`,
+          orders: Math.max(3, Math.round(pct / 8)),
+          tds: Math.max(1, Math.round(pct / 22)),
+        })),
+      },
+      '90d': {
+        total: '۹٬۸۴۰.۲۰ دلار',
+        delta: '+۶.۴٪',
+        bars: [32, 46, 61, 55, 78, 82, 74, 95, 86, 91, 89, 98].map((pct, i) => ({
+          pct,
+          label: `هفته ${i + 1}`,
+          blockedUsd: `${Math.round(pct * 11.4)} دلار`,
+          orders: Math.max(6, Math.round(pct / 3.5)),
+          tds: Math.max(2, Math.round(pct / 12)),
+        })),
+      },
     };
     const active = datasets[fraudRange];
+    const activeBar = hoveredBarIdx !== null ? active.bars[hoveredBarIdx] : null;
 
     return (
       <div className="relative flex flex-col gap-3 border border-white/15 bg-[#032613] p-4 text-xs text-white">
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-          <div className="border border-white/15 bg-[#041d10] p-3.5 lg:col-span-7">
+          <div className="relative border border-white/15 bg-[#041d10] p-3.5 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-white/70">
               <span>پرداخت‌های پرریسک مسدودشده بر اساس ارزش و تعداد</span>
               <div className="flex items-center gap-1 border border-white/15 bg-black/25 p-0.5">
@@ -59,7 +99,10 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
                   <button
                     key={tab.id}
                     type="button"
-                    onClick={() => setFraudRange(tab.id)}
+                    onClick={() => {
+                      setFraudRange(tab.id);
+                      setHoveredBarIdx(null);
+                    }}
                     className={`cursor-pointer px-2 py-0.5 text-[10px] transition ${
                       fraudRange === tab.id
                         ? 'bg-emerald-400 font-medium text-[#022010]'
@@ -71,23 +114,52 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
                 ))}
               </div>
             </div>
-            <div className="mt-2 flex items-baseline gap-2.5 tabular-nums">
-              <span className="text-xl font-semibold text-white">{active.total}</span>
-              <span className="text-xs text-emerald-300">{active.delta}</span>
-            </div>
-            <div className="mt-4 flex h-28 items-end gap-1.5 border-b border-white/15 pb-1">
-              {active.bars.map((h, i) => (
-                <div key={i} className="flex h-full flex-1 flex-col items-center justify-end gap-0.5">
-                  <div
-                    style={{ height: `${Math.round(h * 0.25)}%` }}
-                    className="w-full bg-amber-300/60 transition-all duration-300"
-                  />
-                  <div
-                    style={{ height: `${Math.round(h * 0.65)}%` }}
-                    className="w-full bg-emerald-400 transition-all duration-300"
-                  />
+            <div className="mt-2 flex items-baseline justify-between gap-2.5 tabular-nums">
+              <div className="flex items-baseline gap-2.5">
+                <span className="text-xl font-semibold text-white">{active.total}</span>
+                <span className="text-xs text-emerald-300">{active.delta}</span>
+              </div>
+              {activeBar ? (
+                <div className="border border-emerald-300/35 bg-[#021209] px-2 py-1 text-[10px] text-emerald-100">
+                  {activeBar.label}: <strong className="text-white">{activeBar.blockedUsd}</strong> ·{' '}
+                  {activeBar.orders} سفارش · {activeBar.tds} مورد 3DS
                 </div>
-              ))}
+              ) : (
+                <span className="text-[10px] text-white/45">روی ستون‌ها حرکت کنید</span>
+              )}
+            </div>
+            <div
+              onMouseLeave={() => setHoveredBarIdx(null)}
+              className="mt-4 flex h-28 items-end gap-1.5 border-b border-white/15 pb-1"
+            >
+              {active.bars.map((bar, i) => {
+                const isBarHovered = hoveredBarIdx === i;
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    aria-label={`${bar.label}: ${bar.blockedUsd}`}
+                    onMouseEnter={() => setHoveredBarIdx(i)}
+                    onFocus={() => setHoveredBarIdx(i)}
+                    className={`flex h-full flex-1 cursor-pointer flex-col items-center justify-end gap-0.5 outline-none transition-opacity ${
+                      hoveredBarIdx !== null && !isBarHovered ? 'opacity-50' : 'opacity-100'
+                    }`}
+                  >
+                    <div
+                      style={{ height: `${Math.round(bar.pct * 0.25)}%` }}
+                      className={`w-full transition-all duration-200 ${
+                        isBarHovered ? 'bg-amber-200' : 'bg-amber-300/60'
+                      }`}
+                    />
+                    <div
+                      style={{ height: `${Math.round(bar.pct * 0.65)}%` }}
+                      className={`w-full transition-all duration-200 ${
+                        isBarHovered ? 'bg-emerald-300 ring-1 ring-white/70' : 'bg-emerald-400'
+                      }`}
+                    />
+                  </button>
+                );
+              })}
             </div>
             <div className="mt-1.5 flex justify-between text-[10px] text-white/55 tabular-nums">
               <span>مرداد</span>
@@ -148,24 +220,53 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
     );
   }
 
-  // 2. Interactive Geospatial Bubble Map (Section 07 Operations)
+  // 2. Interactive Geospatial Bubble Map with Category Filtering (Section 07 Operations)
   if (kind === 'geospatial-map') {
     const hubs = [
-      { name: 'نیویورک · ۲۴۸٬۴۰۰ دلار', cx: 235, cy: 64, r: 14 },
-      { name: 'سانفرانسیسکو · ۱۸۴٬۱۲۰ دلار', cx: 68, cy: 76, r: 11 },
-      { name: 'تورنتو · ۱۴۲٬۸۹۰ دلار', cx: 205, cy: 52, r: 9.5 },
-      { name: 'شیکاگو · ۱۱۸٬۵۴۰ دلار', cx: 168, cy: 65, r: 8.5 },
-      { name: 'آستین · ۹۴٬۲۱۰ دلار', cx: 145, cy: 105, r: 7.5 },
-      { name: 'لندن · ۱۶۶٬۳۰۰ دلار', cx: 318, cy: 54, r: 10 },
+      { name: 'نیویورک · ۲۴۸٬۴۰۰ دلار', cx: 235, cy: 64, r: 14, cats: ['all', 'apparel', 'beauty'] },
+      { name: 'سانفرانسیسکو · ۱۸۴٬۱۲۰ دلار', cx: 68, cy: 76, r: 11, cats: ['all', 'apparel', 'home'] },
+      { name: 'تورنتو · ۱۴۲٬۸۹۰ دلار', cx: 205, cy: 52, r: 9.5, cats: ['all', 'home', 'beauty'] },
+      { name: 'شیکاگو · ۱۱۸٬۵۴۰ دلار', cx: 168, cy: 65, r: 8.5, cats: ['all', 'apparel'] },
+      { name: 'آستین · ۹۴٬۲۱۰ دلار', cx: 145, cy: 105, r: 7.5, cats: ['all', 'home'] },
+      { name: 'لندن · ۱۶۶٬۳۰۰ دلار', cx: 318, cy: 54, r: 10, cats: ['all', 'beauty', 'apparel'] },
     ];
+    const visibleHubs = hubs.filter((h) => h.cats.includes(mapCategory));
+
     return (
       <div className="relative flex flex-col border border-white/15 bg-[#290517] p-4 text-xs text-white">
-        <div className="mb-2 flex items-center justify-between">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-xs text-white/90 tabular-nums">
             <MapPin className="h-3.5 w-3.5 text-pink-300" />
             <span>{selectedCity}</span>
           </div>
-          <div className="flex items-center gap-1">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex items-center gap-1 border border-white/15 bg-black/25 p-0.5">
+              {(
+                [
+                  { id: 'all', label: 'همه' },
+                  { id: 'apparel', label: 'پوشاک' },
+                  { id: 'beauty', label: 'زیبایی' },
+                  { id: 'home', label: 'لوازم خانگی' },
+                ] as const
+              ).map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => {
+                    setMapCategory(cat.id);
+                    const first = hubs.find((h) => h.cats.includes(cat.id));
+                    if (first) setSelectedCity(first.name);
+                  }}
+                  className={`cursor-pointer px-2 py-0.5 text-[10px] transition ${
+                    mapCategory === cat.id
+                      ? 'bg-pink-400 font-medium text-[#290517]'
+                      : 'text-white/75 hover:text-white'
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
             <button
               type="button"
               aria-label="بزرگ‌نمایی نقشه"
@@ -196,8 +297,9 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
               stroke="rgba(255,255,255,0.08)"
               strokeWidth="1"
             />
-            {hubs.map((hub) => {
+            {visibleHubs.map((hub) => {
               const active = selectedCity === hub.name;
+              const radiusScale = mapCategory === 'all' ? 1 : 1.15;
               return (
                 <g
                   key={hub.name}
@@ -207,13 +309,13 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
                   <circle
                     cx={hub.cx}
                     cy={hub.cy}
-                    r={hub.r * 1.45}
+                    r={hub.r * 1.45 * radiusScale}
                     fill={active ? 'rgba(244,114,182,0.28)' : 'rgba(96,165,250,0.16)'}
                   />
                   <circle
                     cx={hub.cx}
                     cy={hub.cy}
-                    r={hub.r}
+                    r={hub.r * radiusScale}
                     fill={active ? '#f472b6' : '#3b82f6'}
                     stroke="#ffffff"
                     strokeWidth={active ? 1.5 : 0.7}
@@ -421,54 +523,123 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
     );
   }
 
-  // 6. Sidekick Automations & Interactive SimGym (Section 02)
+  // 6. Sidekick Automations & Step-by-Step Interactive SimGym A/B Simulator (Section 02)
   if (kind === 'sidekick-workflow' || kind === 'sidekick-simgym' || kind === 'sidekick-guidance') {
-    const cvrLift = (11.4 + simRunCount * 1.2).toFixed(1);
+    const scenarioData = {
+      express: { label: 'دکمه خرید سریع', baseCvr: 3.1, lift: 11.4 },
+      shipping: { label: 'نوار ارسال رایگان', baseCvr: 3.1, lift: 14.2 },
+      onepage: { label: 'چیدمان تک‌صفحه‌ای', baseCvr: 3.1, lift: 16.8 },
+    }[simScenario];
+
+    const cvrLift = (scenarioData.lift + simRunCount * 0.9).toFixed(1);
+    const variantB = +(scenarioData.baseCvr * (1 + Number(cvrLift) / 100)).toFixed(2);
+
     return (
       <div className="border border-white/15 bg-[#360053] p-4 text-xs text-white">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-2 text-purple-200">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-2.5 text-purple-200">
           <span className="flex items-center gap-1.5">
             <Sparkles className="h-3.5 w-3.5" />
-            سایدکیک · {kind === 'sidekick-simgym' ? 'آزمایشگاه شبیه‌سازی SimGym' : 'سازنده جریان کار'}
+            سایدکیک · {kind === 'sidekick-simgym' ? 'شبیه‌ساز مرحله‌به‌مرحله A/B (SimGym)' : 'سازنده جریان کار'}
           </span>
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-emerald-300 tabular-nums">+{cvrLift}٪ نرخ تبدیل</span>
-            <button
-              type="button"
-              onClick={() => setSimRunCount((c) => (c + 1) % 5)}
-              className="flex cursor-pointer items-center gap-1 border border-white/25 bg-white/10 px-2 py-0.5 text-[11px] text-white hover:bg-white/20"
-            >
-              <Play className="h-2.5 w-2.5" />
-              <span>آزمون جدید</span>
-            </button>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {(
+              [
+                { id: 'express', label: 'خرید سریع' },
+                { id: 'shipping', label: 'ارسال رایگان' },
+                { id: 'onepage', label: 'تک‌صفحه‌ای' },
+              ] as const
+            ).map((sc) => (
+              <button
+                key={sc.id}
+                type="button"
+                onClick={() => {
+                  setSimScenario(sc.id);
+                  setSimStep(1);
+                }}
+                className={`cursor-pointer border px-2 py-0.5 text-[10px] transition ${
+                  simScenario === sc.id
+                    ? 'border-purple-200 bg-purple-300/25 font-medium text-white'
+                    : 'border-white/15 text-white/70 hover:text-white'
+                }`}
+              >
+                {sc.label}
+              </button>
+            ))}
           </div>
         </div>
+
         <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
           {[
             {
-              step: '۰۱. محرک',
-              desc:
-                kind === 'sidekick-simgym'
-                  ? `شبیه‌سازی ${2000 + simRunCount * 500} مسیر خریدار`
-                  : 'برچسب‌گذاری خودکار سفارش‌های VIP',
+              num: 1 as const,
+              step: '۰۱. انتخاب سناریو',
+              desc: `${scenarioData.label} · ${2000 + simRunCount * 500} خریدار مصنوعی`,
             },
             {
-              step: '۰۲. ارزیابی',
-              desc:
-                kind === 'sidekick-simgym'
-                  ? `نسخه جدید با رشد +${cvrLift}٪ برنده شد`
-                  : 'قانون متافیلد و Shopify Flow ساخته شد',
+              num: 2 as const,
+              step: '۰۲. مقایسه نسخه A/B',
+              desc: `نسخه A: ${scenarioData.baseCvr}% · نسخه B: ${variantB}%`,
             },
             {
-              step: '۰۳. آماده‌سازی',
-              desc: 'آماده در پنل ادمین برای انتشار تک‌کلیک',
+              num: 3 as const,
+              step: '۰۳. تایید و انتشار',
+              desc: `برنده تایید شد (+${cvrLift}٪ نرخ تبدیل)`,
             },
-          ].map((item) => (
-            <div key={item.step} className="border border-white/15 bg-black/25 p-2.5">
-              <div className="text-[11px] text-purple-200/80">{item.step}</div>
-              <div className="mt-1 text-xs text-white">{item.desc}</div>
+          ].map((item) => {
+            const isActiveStep = simStep === item.num;
+            const isCompleted = simStep > item.num;
+            return (
+              <button
+                key={item.num}
+                type="button"
+                onClick={() => setSimStep(item.num)}
+                className={`cursor-pointer border p-2.5 text-right transition ${
+                  isActiveStep
+                    ? 'border-cyan-300 bg-white/15'
+                    : isCompleted
+                      ? 'border-emerald-300/40 bg-emerald-500/10'
+                      : 'border-white/15 bg-black/25 hover:border-white/35'
+                }`}
+              >
+                <div className="flex items-center justify-between text-[11px] text-purple-200/90">
+                  <span>{item.step}</span>
+                  {isCompleted && <Check className="h-3 w-3 text-emerald-300" />}
+                </div>
+                <div className="mt-1 text-xs text-white">{item.desc}</div>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-2.5">
+          <div className="flex flex-1 items-center gap-3 text-[11px]">
+            <span className="text-white/70">نتیجه شبیه‌سازی:</span>
+            <div className="flex flex-1 items-center gap-2">
+              <div className="h-2 flex-1 overflow-hidden bg-white/15">
+                <div
+                  style={{ width: `${Math.min(96, 45 + simStep * 15 + simRunCount * 4)}%` }}
+                  className="h-full bg-gradient-to-l from-emerald-300 to-cyan-400 transition-all duration-300"
+                />
+              </div>
+              <span className="font-mono text-emerald-300 tabular-nums">+{cvrLift}٪</span>
             </div>
-          ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              if (simStep < 3) {
+                setSimStep((s) => (s + 1) as 1 | 2 | 3);
+              } else {
+                setSimRunCount((c) => (c + 1) % 5);
+                setSimStep(2);
+              }
+            }}
+            className="flex cursor-pointer items-center gap-1 border border-white/25 bg-white/10 px-2.5 py-1 text-[11px] text-white hover:bg-white/20"
+          >
+            <Play className="h-2.5 w-2.5" />
+            <span>{simStep === 3 ? 'تکرار آزمون جدید' : 'اجرای مرحله بعد'}</span>
+          </button>
         </div>
       </div>
     );

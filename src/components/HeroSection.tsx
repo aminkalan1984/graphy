@@ -1,19 +1,34 @@
 import React, { useState } from 'react';
 import { EDITIONS_SECTIONS } from '../data/editionsData';
-import { ExponentialGraph } from './ExponentialGraph';
-import { Info, Search, ArrowLeft, Wrench } from 'lucide-react';
+import { ExponentialGraph, MotionLevel } from './ExponentialGraph';
+import { Info, Search, ArrowLeft, Wrench, Compass } from 'lucide-react';
 import engineerGearImg from '../assets/images/engineer_gear_toy_1796912611197.jpg';
+import { UserRole } from '../utils/urlState';
 
 interface HeroSectionProps {
   growthMode: boolean;
+  activeRole: UserRole;
+  focusedArticleId: string | null;
+  motionLevel: MotionLevel;
+  highContrast: boolean;
   onToggleGrowthMode: () => void;
+  onChangeMotionLevel: (level: MotionLevel) => void;
+  onToggleHighContrast: () => void;
+  onStartTour: () => void;
   onOpenCommandMenu: () => void;
   onNavigateToSection: (sectionId: string, articleId?: string) => void;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   growthMode,
+  activeRole,
+  focusedArticleId,
+  motionLevel,
+  highContrast,
   onToggleGrowthMode,
+  onChangeMotionLevel,
+  onToggleHighContrast,
+  onStartTour,
   onOpenCommandMenu,
   onNavigateToSection,
 }) => {
@@ -301,8 +316,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="min-w-0 flex-1">
           <ExponentialGraph
             highlightedSectionId={hoveredSectionId}
+            focusedArticleId={focusedArticleId}
             growthMode={growthMode}
+            activeRole={activeRole}
+            motionLevel={motionLevel}
+            highContrast={highContrast}
             onToggleGrowthMode={onToggleGrowthMode}
+            onChangeMotionLevel={onChangeMotionLevel}
+            onToggleHighContrast={onToggleHighContrast}
             onSelectSection={onNavigateToSection}
             onHoverSection={setHoveredSectionId}
           />
@@ -349,6 +370,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="flex shrink-0 flex-wrap gap-2">
               <button
                 type="button"
+                onClick={onStartTour}
+                className="flex cursor-pointer items-center gap-2 border border-cyan-300/45 bg-cyan-400/15 px-4 py-2 text-xs font-medium whitespace-nowrap text-cyan-100 transition hover:bg-cyan-400/25"
+              >
+                <Compass className="h-3.5 w-3.5" />
+                <span>تور راهنمای ۱۰ مرحله‌ای</span>
+              </button>
+              <button
+                type="button"
                 onClick={onOpenCommandMenu}
                 className="flex cursor-pointer items-center gap-2 border border-white/30 bg-white/10 px-4 py-2 text-xs font-medium whitespace-nowrap text-white transition hover:bg-white hover:text-[#051daa]"
               >
@@ -360,7 +389,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 onClick={() => onNavigateToSection('developer')}
                 className="flex cursor-pointer items-center gap-2 bg-white px-4 py-2 text-xs font-medium whitespace-nowrap text-[#051daa] transition hover:bg-white/90"
               >
-                <span>مشاهده بخش توسعه‌دهندگان</span>
+                <span>بخش توسعه‌دهندگان</span>
                 <ArrowLeft className="h-3.5 w-3.5" />
               </button>
             </div>

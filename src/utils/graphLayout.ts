@@ -79,15 +79,15 @@ const HUB_POSITIONS: Record<string, { nx: number; ny: number; accent: string }> 
 };
 
 export const CROSS_SECTION_EDGES: GraphCrossEdge[] = [
-  { fromSectionId: 'agentic', toSectionId: 'developer', label: 'shop.dev / UCP' },
-  { fromSectionId: 'agentic', toSectionId: 'shop', label: 'Shop Pay in agents' },
-  { fromSectionId: 'sidekick', toSectionId: 'online', label: 'Canvas editing' },
-  { fromSectionId: 'sidekick', toSectionId: 'operations', label: 'Floating admin prompt' },
-  { fromSectionId: 'retail', toSectionId: 'shop', label: 'Digital receipts' },
-  { fromSectionId: 'retail', toSectionId: 'fulfillment', label: 'Stock counts' },
-  { fromSectionId: 'payments', toSectionId: 'fulfillment', label: 'Delivery proof' },
-  { fromSectionId: 'developer', toSectionId: 'merchandising', label: 'Catalog & variants' },
-  { fromSectionId: 'marketing', toSectionId: 'shop', label: 'Shop Campaigns' },
+  { fromSectionId: 'agentic', toSectionId: 'developer', label: 'پروتکل UCP و shop.dev' },
+  { fromSectionId: 'agentic', toSectionId: 'shop', label: 'پرداخت درون عامل هوشمند' },
+  { fromSectionId: 'sidekick', toSectionId: 'online', label: 'ویرایش هوشمند بوم فروشگاه' },
+  { fromSectionId: 'sidekick', toSectionId: 'operations', label: 'پرامپت شناور پنل مدیریت' },
+  { fromSectionId: 'retail', toSectionId: 'shop', label: 'رسید دیجیتال و وفاداری' },
+  { fromSectionId: 'retail', toSectionId: 'fulfillment', label: 'همگام‌سازی موجودی POS' },
+  { fromSectionId: 'payments', toSectionId: 'fulfillment', label: 'مدرک تحویل مرسوله' },
+  { fromSectionId: 'developer', toSectionId: 'merchandising', label: 'کاتالوگ و تنوع محصول' },
+  { fromSectionId: 'marketing', toSectionId: 'shop', label: 'کمپین‌های اپلیکیشن Shop' },
 ];
 
 /** Deterministic pseudo-random in [0, 1) from string seed */

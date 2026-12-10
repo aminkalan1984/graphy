@@ -110,3 +110,45 @@
     animation: none;
   }
 }
+
+[data-high-contrast="true"] {
+  --hc-border: rgba(255, 255, 255, 0.52);
+}
+
+[data-high-contrast="true"] article,
+[data-high-contrast="true"] figure {
+  border-color: rgba(255, 255, 255, 0.48) !important;
+}
+
+[data-high-contrast="true"] .text-white\/60,
+[data-high-contrast="true"] .text-white\/65,
+[data-high-contrast="true"] .text-white\/70,
+[data-high-contrast="true"] .text-white\/75 {
+  color: rgba(255, 255, 255, 0.94) !important;
+}
+
+@media print {
+  header,
+  aside,
+  [data-component-name="graph"],
+  button {
+    display: none !important;
+  }
+  html,
+  body,
+  [data-app-shell] {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  section,
+  article {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border-color: #d1d5db !important;
+    break-inside: avoid;
+  }
+  * {
+    color: #111827 !important;
+  }
+}
+

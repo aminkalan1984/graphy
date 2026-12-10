@@ -1,11 +1,26 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Search, ArrowUpLeft, Sparkles } from 'lucide-react';
+import {
+  ChevronDown,
+  Search,
+  ArrowUpLeft,
+  Sparkles,
+  UserCheck,
+  Compass,
+  FileDown,
+} from 'lucide-react';
 import { EDITIONS_LIST } from '../data/editionsData';
+import { USER_ROLES, UserRole } from '../utils/urlState';
 
 interface HeaderProps {
   activeColor: string;
   growthMode: boolean;
+  activeRole: UserRole;
+  bookmarkCount: number;
+  tourActive: boolean;
   onToggleGrowthMode: () => void;
+  onChangeRole: (role: UserRole) => void;
+  onStartTour: () => void;
+  onOpenExport: () => void;
   onOpenCommandMenu: () => void;
   onNavigateToSection: (sectionId: string, articleId?: string) => void;
 }
@@ -13,23 +28,35 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({
   activeColor,
   growthMode,
+  activeRole,
+  bookmarkCount,
+  tourActive,
   onToggleGrowthMode,
+  onChangeRole,
+  onStartTour,
+  onOpenExport,
   onOpenCommandMenu,
   onNavigateToSection,
 }) => {
   const [editionsOpen, setEditionsOpen] = useState(false);
+  const [roleMenuOpen, setRoleMenuOpen] = useState(false);
   const [editionNotice, setEditionNotice] = useState<string | null>(null);
   const editionsRef = useRef<HTMLDivElement>(null);
+  const roleRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
       if (editionsRef.current && !editionsRef.current.contains(e.target as Node)) {
         setEditionsOpen(false);
       }
+      if (roleRef.current && !roleRef.current.contains(e.target as Node)) {
+        setRoleMenuOpen(false);
+      }
     };
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setEditionsOpen(false);
+        setRoleMenuOpen(false);
       }
     };
     window.addEventListener('mousedown', handleOutside);
@@ -40,6 +67,8 @@ export const Header: React.FC<HeaderProps> = ({
     };
   }, []);
 
+  const currentRoleObj = USER_ROLES.find((r) => r.id === activeRole) ?? USER_ROLES[0];
+
   return (
     <header
       className="fixed top-0 right-0 left-0 z-40 h-14 border-b border-white/15 backdrop-blur-md transition-colors duration-300"
@@ -47,7 +76,7 @@ export const Header: React.FC<HeaderProps> = ({
     >
       <nav
         aria-label="ناوبری اصلی"
-        className="mx-auto flex h-full max-w-[1680px] items-center justify-between gap-4 px-4 lg:gap-8 lg:px-6"
+        className="mx-auto flex h-full max-w-[1680px] items-center justify-between gap-2 px-3 lg:gap-4 lg:px-6"
       >
         <a
           href="#agentic"
@@ -61,7 +90,7 @@ export const Header: React.FC<HeaderProps> = ({
         </a>
 
         {/* Zone 1: Clean single-line Brand Lockup */}
-        <div className="flex shrink-0 items-center gap-4 lg:gap-7">
+        <div className="flex shrink-0 items-center gap-3 lg:gap-5">
           <h1 className="m-0 shrink-0 text-sm font-normal tracking-tight">
             <a
               href="#top"
@@ -90,19 +119,19 @@ export const Header: React.FC<HeaderProps> = ({
                 />
               </svg>
               <span className="font-semibold text-white">نسخه‌های شاپیفای</span>
-              <span className="hidden font-light text-white/75 sm:inline">پاییز ۲۰۲۶</span>
+              <span className="hidden font-light text-white/75 xl:inline">پاییز ۲۰۲۶</span>
             </a>
           </h1>
         </div>
 
-        {/* Zone 2: Clean single-line Navigation Links + Command Palette Trigger */}
-        <div className="flex min-w-0 items-center gap-4 lg:gap-6">
-          <div ref={editionsRef} className="relative hidden sm:block">
+        {/* Zone 2: Single-line Controls (Editions, Role Filter, Cmd+K, Tour, Growth, Export) */}
+        <div className="flex min-w-0 items-center gap-2 lg:gap-3">
+          <div ref={editionsRef} className="relative hidden md:block">
             <button
               type="button"
               onClick={() => setEditionsOpen((v) => !v)}
               aria-expanded={editionsOpen}
-              className="flex shrink-0 cursor-pointer items-center gap-1 py-1 text-sm whitespace-nowrap text-white/90 transition hover:text-white"
+              className="flex shrink-0 cursor-pointer items-center gap-1 py-1 text-xs whitespace-nowrap text-white/90 transition hover:text-white lg:text-sm"
             >
               <span>نسخه‌ها</span>
               <ChevronDown
@@ -159,17 +188,65 @@ export const Header: React.FC<HeaderProps> = ({
             )}
           </div>
 
+          {/* Role Filter Dropdown */}
+          <div ref={roleRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setRoleMenuOpen((v) => !v)}
+              aria-expanded={roleMenuOpen}
+              aria-label="فیلتر بر اساس نقش کاربر"
+              className={`flex shrink-0 cursor-pointer items-center gap-1.5 border px-2 py-1 text-xs whitespace-nowrap transition ${
+                activeRole !== 'all'
+                  ? 'border-cyan-300 bg-cyan-400/20 text-cyan-100'
+                  : 'border-white/20 bg-white/5 text-white/85 hover:border-white/45 hover:text-white'
+              }`}
+            >
+              <UserCheck className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">{currentRoleObj.label}</span>
+              <ChevronDown className="h-3 w-3 opacity-75" />
+            </button>
+
+            {roleMenuOpen && (
+              <div
+                role="menu"
+                aria-label="انتخاب نقش کاربر"
+                className="absolute top-full right-0 mt-2 w-64 border border-white/25 bg-[#070b22]/95 p-1.5 shadow-2xl backdrop-blur-xl"
+              >
+                {USER_ROLES.map((role) => (
+                  <button
+                    key={role.id}
+                    type="button"
+                    role="menuitemradio"
+                    aria-checked={activeRole === role.id}
+                    onClick={() => {
+                      onChangeRole(role.id);
+                      setRoleMenuOpen(false);
+                    }}
+                    className={`flex w-full cursor-pointer flex-col items-start px-3 py-2 text-right transition ${
+                      activeRole === role.id
+                        ? 'bg-cyan-400/20 text-white'
+                        : 'text-white/85 hover:bg-white/10'
+                    }`}
+                  >
+                    <span className="text-xs font-medium">{role.label}</span>
+                    <span className="mt-0.5 text-[11px] text-white/60">{role.description}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
           <button
             type="button"
             aria-label="جستجو"
             onClick={onOpenCommandMenu}
-            className="flex shrink-0 cursor-pointer items-center gap-2 border border-white/25 bg-white/10 px-2.5 py-1 text-xs whitespace-nowrap text-white/95 transition hover:border-white hover:bg-white/15 sm:px-3"
+            className="flex shrink-0 cursor-pointer items-center gap-1.5 border border-white/25 bg-white/10 px-2.5 py-1 text-xs whitespace-nowrap text-white/95 transition hover:border-white hover:bg-white/15"
           >
             <Search className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">جستجوی قابلیت‌ها</span>
+            <span className="hidden md:inline">جستجو</span>
             <kbd
               dir="ltr"
-              className="hidden border border-white/25 bg-black/25 px-1.5 py-0.5 font-mono text-[10px] text-white/80 md:inline"
+              className="hidden border border-white/25 bg-black/25 px-1 py-0.5 font-mono text-[10px] text-white/80 lg:inline"
             >
               ⌘K
             </kbd>
@@ -177,44 +254,62 @@ export const Header: React.FC<HeaderProps> = ({
 
           <button
             type="button"
+            onClick={onStartTour}
+            className={`hidden shrink-0 cursor-pointer items-center gap-1.5 border px-2.5 py-1 text-xs whitespace-nowrap transition sm:flex ${
+              tourActive
+                ? 'border-cyan-300 bg-cyan-400/20 text-cyan-200'
+                : 'border-white/20 text-white/85 hover:border-white/50 hover:text-white'
+            }`}
+          >
+            <Compass className="h-3.5 w-3.5" />
+            <span className="hidden lg:inline">تور راهنما</span>
+          </button>
+
+          <button
+            type="button"
             onClick={onToggleGrowthMode}
             title="تغییر حالت رشد (Shift + ~)"
-            className={`hidden shrink-0 cursor-pointer items-center gap-1.5 border px-2.5 py-1 text-xs whitespace-nowrap transition lg:flex ${
+            className={`hidden shrink-0 cursor-pointer items-center gap-1.5 border px-2.5 py-1 text-xs whitespace-nowrap transition xl:flex ${
               growthMode
                 ? 'border-cyan-300 bg-cyan-400/20 text-cyan-200'
                 : 'border-white/20 text-white/80 hover:border-white/50 hover:text-white'
             }`}
           >
             <Sparkles className="h-3 w-3" />
-            <span>{growthMode ? 'حالت رشد: فعال' : 'حالت رشد'}</span>
+            <span>{growthMode ? 'رشد: فعال' : 'حالت رشد'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenExport}
+            aria-label="خروجی گزارش"
+            className="flex shrink-0 cursor-pointer items-center gap-1.5 border border-white/20 bg-white/5 px-2.5 py-1 text-xs whitespace-nowrap text-white/90 transition hover:border-white/50 hover:text-white"
+          >
+            <FileDown className="h-3.5 w-3.5" />
+            <span className="hidden md:inline">خروجی</span>
+            {bookmarkCount > 0 && (
+              <span className="bg-cyan-400 px-1 font-mono text-[10px] font-semibold text-[#051daa] tabular-nums">
+                {bookmarkCount}
+              </span>
+            )}
           </button>
 
           {editionNotice && (
-            <span className="hidden text-xs whitespace-nowrap text-cyan-200 xl:inline">
+            <span className="hidden text-xs whitespace-nowrap text-cyan-200 2xl:inline">
               {editionNotice}
             </span>
           )}
         </div>
 
         {/* Zone 3: Primary CTA */}
-        <div className="flex shrink-0 items-center gap-4">
-          <a
-            href="#agentic"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigateToSection('agentic');
-            }}
-            className="hidden text-sm whitespace-nowrap text-white/85 transition hover:text-white md:inline"
-          >
-            کاوش بخش‌ها
-          </a>
+        <div className="flex shrink-0 items-center gap-3">
           <a
             href="#developer"
             onClick={(e) => {
               e.preventDefault();
               onNavigateToSection('developer');
             }}
-            className="shrink-0 whitespace-nowrap rounded-full bg-white px-3.5 py-1.5 text-xs font-medium text-[#051daa] transition hover:bg-white/90 sm:px-4 sm:text-sm"
+            className="shrink-0 whitespace-nowrap rounded-full bg-white px-3.5 py-1.5 text-xs font-medium text-[#051daa] transition hover:bg-white/90 sm:px-4"
           >
             شروع رایگان
           </a>

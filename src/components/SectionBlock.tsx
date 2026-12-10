@@ -1,11 +1,15 @@
 import React, { useState } from 'react';
 import { EditionArticle, EditionSection } from '../data/editionsData';
 import { ShowcaseVisual } from './ShowcaseVisuals';
-import { ArrowUp, Check, Copy, ExternalLink } from 'lucide-react';
+import { ArrowUp, Bookmark, Check, Copy, ExternalLink } from 'lucide-react';
+import { matchesUserRole, UserRole } from '../utils/urlState';
 
 interface SectionBlockProps {
   section: EditionSection;
   spotlightArticleId: string | null;
+  activeRole: UserRole;
+  bookmarkedIds: Set<string>;
+  onToggleBookmark: (articleId: string) => void;
   onNavigateToSection: (sectionId: string, articleId?: string) => void;
   onOpenDoc: (article: EditionArticle, section: EditionSection) => void;
 }
@@ -57,6 +61,9 @@ function groupArticles(articles: EditionArticle[]): ArticleCluster[] {
 export const SectionBlock: React.FC<SectionBlockProps> = ({
   section,
   spotlightArticleId,
+  activeRole,
+  bookmarkedIds,
+  onToggleBookmark,
   onNavigateToSection,
   onOpenDoc,
 }) => {
@@ -95,6 +102,8 @@ export const SectionBlock: React.FC<SectionBlockProps> = ({
         {items.map((article) => {
           const isSpotlight = spotlightArticleId === article.id;
           const isCopied = copiedId === article.id;
+          const isBookmarked = bookmarkedIds.has(article.id);
+          const roleMatch = matchesUserRole(section.id, article, activeRole);
           return (
             <article
               key={article.id}
@@ -105,11 +114,18 @@ export const SectionBlock: React.FC<SectionBlockProps> = ({
               } ${
                 isSpotlight
                   ? 'border-cyan-300 ring-2 ring-cyan-300/60'
-                  : 'border-white/15 hover:border-white/30'
-              }`}
+                  : activeRole !== 'all' && roleMatch
+                    ? 'border-cyan-300/45'
+                    : 'border-white/15 hover:border-white/30'
+              } ${activeRole !== 'all' && !roleMatch ? 'opacity-45' : 'opacity-100'}`}
             >
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                 <div className="max-w-2xl">
+                  {activeRole !== 'all' && roleMatch && (
+                    <span className="mb-1.5 inline-block border border-cyan-300/40 bg-cyan-400/15 px-2 py-0.5 text-[10px] text-cyan-200">
+                      متناسب با نقش شما
+                    </span>
+                  )}
                   <h3 className="text-lg font-medium tracking-tight text-white lg:text-xl">
                     {article.title}
                   </h3>
@@ -118,7 +134,21 @@ export const SectionBlock: React.FC<SectionBlockProps> = ({
                   </p>
                 </div>
 
-                <div className="shrink-0">
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => onToggleBookmark(article.id)}
+                    aria-pressed={isBookmarked}
+                    aria-label={isBookmarked ? `حذف نشان ${article.title}` : `نشان‌گذاری ${article.title}`}
+                    className={`cursor-pointer border p-2 transition ${
+                      isBookmarked
+                        ? 'border-amber-300/60 bg-amber-300/20 text-amber-200'
+                        : 'border-white/20 text-white/70 hover:border-white hover:text-white'
+                    }`}
+                  >
+                    <Bookmark className={`h-3.5 w-3.5 ${isBookmarked ? 'fill-current' : ''}`} />
+                  </button>
+
                   {article.copyPrompt ? (
                     <button
                       type="button"
@@ -242,19 +272,36 @@ export const SectionBlock: React.FC<SectionBlockProps> = ({
     >
       {items.map((article) => {
         const isSpotlight = spotlightArticleId === article.id;
+        const isBookmarked = bookmarkedIds.has(article.id);
+        const roleMatch = matchesUserRole(section.id, article, activeRole);
         return (
           <article
             key={article.id}
             id={article.id}
             aria-label={article.title}
-            className={`group flex flex-col justify-between border-b border-l border-white/15 p-4 transition-colors lg:p-5 ${
+            className={`group flex flex-col justify-between border-b border-l border-white/15 p-4 transition-all lg:p-5 ${
               isSpotlight
                 ? 'bg-white/15 ring-2 ring-inset ring-cyan-300'
                 : 'bg-transparent hover:bg-white/8'
-            }`}
+            } ${activeRole !== 'all' && !roleMatch ? 'opacity-40' : 'opacity-100'}`}
           >
             <div>
-              <div className="text-xs text-white/60">{article.title}</div>
+              <div className="flex items-start justify-between gap-2">
+                <div className="text-xs text-white/60">{article.title}</div>
+                <button
+                  type="button"
+                  onClick={() => onToggleBookmark(article.id)}
+                  aria-pressed={isBookmarked}
+                  aria-label={isBookmarked ? `حذف نشان ${article.title}` : `نشان‌گذاری ${article.title}`}
+                  className={`shrink-0 cursor-pointer p-1 transition ${
+                    isBookmarked
+                      ? 'text-amber-300'
+                      : 'text-white/35 opacity-0 group-hover:opacity-100 hover:text-white'
+                  }`}
+                >
+                  <Bookmark className={`h-3.5 w-3.5 ${isBookmarked ? 'fill-current' : ''}`} />
+                </button>
+              </div>
               <h3 className="mt-2 text-sm leading-relaxed font-normal text-white/95">
                 {article.summary}
               </h3>
