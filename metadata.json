@@ -1,0 +1,8 @@
+{
+  "name": "Shopify Editions | Fall '26 — Exponential",
+  "description": "Interactive showcase of Shopify Editions Fall '26 featuring all 11 product chapters, scroll-blended chromatic transitions, interactive feature widgets, and the live Exponential node graph.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
