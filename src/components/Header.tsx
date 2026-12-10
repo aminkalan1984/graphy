@@ -118,8 +118,8 @@ export const Header: React.FC<HeaderProps> = ({
                   fill={activeColor}
                 />
               </svg>
-              <span className="font-semibold text-white">نسخه‌های شاپیفای</span>
-              <span className="hidden font-light text-white/75 xl:inline">پاییز ۲۰۲۶</span>
+              <span className="font-semibold text-white">بازارنما ایران</span>
+              <span className="hidden font-light text-white/75 xl:inline">پاییز ۱۴۰۵</span>
             </a>
           </h1>
         </div>
@@ -133,7 +133,7 @@ export const Header: React.FC<HeaderProps> = ({
               aria-expanded={editionsOpen}
               className="flex shrink-0 cursor-pointer items-center gap-1 py-1 text-xs whitespace-nowrap text-white/90 transition hover:text-white lg:text-sm"
             >
-              <span>نسخه‌ها</span>
+              <span>گزارش‌ها</span>
               <ChevronDown
                 className={`h-3.5 w-3.5 transition-transform duration-150 ${
                   editionsOpen ? 'rotate-180' : ''
@@ -311,7 +311,7 @@ export const Header: React.FC<HeaderProps> = ({
             }}
             className="shrink-0 whitespace-nowrap rounded-full bg-white px-3.5 py-1.5 text-xs font-medium text-[#051daa] transition hover:bg-white/90 sm:px-4"
           >
-            شروع رایگان
+            شروع تحلیل بازار
           </a>
         </div>
       </nav>

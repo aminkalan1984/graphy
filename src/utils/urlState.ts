@@ -7,10 +7,10 @@ export interface RoleOption {
 }
 
 export const USER_ROLES: RoleOption[] = [
-  { id: 'all', label: 'همه نقش‌ها', description: 'نمایش تمام ۲۲۲ قابلیت پاییز ۲۰۲۶' },
-  { id: 'merchant', label: 'فروشنده و مدیر', description: 'پرداخت، لجستیک، سایدکیک و عملیات فروشگاه' },
-  { id: 'designer', label: 'طراح و بازاریاب', description: 'فروشگاه آنلاین، بوم ویرایشگر، برند و بازاریابی' },
-  { id: 'developer', label: 'توسعه‌دهنده', description: 'ابزارهای MCP، Hydrogen، CLI و زیرساخت' },
+  { id: 'all', label: 'همه فعالان بازار', description: 'نمایش تمام ۲۲۲ شاخص و ابزار پژوهش بازار ایران' },
+  { id: 'merchant', label: 'فروشنده اینستاگرامی و مدیر', description: 'دایرکت، کارت‌به‌کارت، تیپاکس، موجودی و عملیات پیج' },
+  { id: 'designer', label: 'استراتژیست محتوا و بازاریاب', description: 'کمپین اینفلوئنسر، ریلز قابل خرید، قیف تبدیل و لندینگ' },
+  { id: 'developer', label: 'تحلیلگر داده و فنی', description: 'API رصد قیمت ترب، خزشگر رقبا، وب‌هوک و اتوماسیون' },
 ];
 
 export const ROLE_SECTION_PRIORITY: Record<UserRole, string[]> = {
@@ -30,12 +30,12 @@ export function matchesUserRole(
 
   const text = `${article.title} ${article.summary} ${article.keywords ?? ''} ${article.subsection ?? ''}`.toLowerCase();
   if (role === 'developer') {
-    return /api|mcp|cli|hydrogen|liquid|sdk|checkout|webhook|graphql|توسعه‌دهنده|کد/.test(text);
+    return /api|mcp|cli|webhook|graphql|sdk|اسکرپ|خزشگر|تحلیلگر|داده|کد|وب‌هوک/.test(text);
   }
   if (role === 'designer') {
-    return /canvas|theme|rollout|brand|3d|video|variant|قالب|بصری|برند|بازاریابی|کمپین/.test(text);
+    return /اینفلوئنسر|ریلز|محتوا|قیف|کمپین|لندینگ|برند|تبدیل|بصری|بازاریابی|اکسپلور/.test(text);
   }
-  return /pos|protect|tax|shipping|payout|flow|order|سفارش|ارسال|پرداخت|مالیات|انبار/.test(text);
+  return /پست|تیپاکس|شاپرک|فیش|اسنپ‌پی|مشتری|سفارش|ارسال|پرداخت|انبار|دایرکت|حضوری/.test(text);
 }
 
 export interface UrlAppState {
@@ -97,82 +97,82 @@ export const GUIDED_TOUR_STOPS: GuidedTourStop[] = [
   {
     step: 1,
     sectionId: 'agentic',
-    articleId: 'shop-skill',
-    badge: '۰۱ · تجارت هوشمند',
-    title: 'مهارت Shop برای دستیارهای هوش مصنوعی',
-    summary: 'فروشگاه‌ها از طریق فایل استاندارد shop.md توسط ChatGPT، Claude و دستیارهای خرید کشف می‌شوند.',
+    articleId: 'shop-skill-for-any-agent',
+    badge: '۰۱ · کشف بازار و هوش مصنوعی',
+    title: 'رصد هوشمند ترندها و نیچ‌های پرفروش بازار ایران',
+    summary: 'شناسایی تقاضای پنهان مشتریان فارسی‌زبان در ChatGPT، گوگل و هشتگ‌های داغ اینستاگرام پیش از اشباع بازار.',
   },
   {
     step: 2,
     sectionId: 'agentic',
-    articleId: 'agentic-storefronts',
-    badge: '۰۲ · تجارت هوشمند',
-    title: 'کیف‌پول همگانی Shop Pay در مکالمه‌ها',
-    summary: 'تکمیل خرید مستقیم درون گفت‌وگوهای هوش مصنوعی بدون خروج کاربر از چت.',
+    articleId: 'agentic-storefronts-google',
+    badge: '۰۲ · کشف بازار و هوش مصنوعی',
+    title: 'تبدیل جستجوی مکالمه‌ای به لندینگ و سبد خرید',
+    summary: 'ظهور محصولات فروشگاه در پاسخ‌های هوش مصنوعی و جستجوی تصویری گوگل با لینک مستقیم خرید و قیمت لحظه‌ای تومانی.',
   },
   {
     step: 3,
     sectionId: 'sidekick',
-    articleId: 'sidekick-simgym',
-    badge: '۰۳ · سایدکیک',
-    title: 'شبیه‌ساز هوشمند SimGym پیش از انتشار',
-    summary: 'آزمایش تغییرات چیدمان و قیمت‌گذاری با هزاران خریدار شبیه‌سازی‌شده پیش از اعمال واقعی.',
+    articleId: 'recommendations-tested-sidekick',
+    badge: '۰۳ · دستیار تحقیق و شبیه‌ساز',
+    title: 'شبیه‌ساز کمپین و قیمت‌گذاری SimGym پیش از اجرا',
+    summary: 'پیش‌بینی نرخ کلیک و تبدیل لندینگ بایو اینستاگرام یا تغییر قیمت پیش از هزینه‌کرد بودجه تبلیغات.',
   },
   {
     step: 4,
     sectionId: 'online',
-    articleId: 'canvas-editor',
-    badge: '۰۴ · فروشگاه آنلاین',
-    title: 'ویرایشگر بصری یکپارچه Canvas',
-    summary: 'طراحی و ویرایش صفحه خانه، محصول و سبد خرید با پیش‌نمایش زنده و بدون دستکاری کد قالب.',
+    articleId: 'online-store-canvas',
+    badge: '۰۴ · لندینگ‌پیج و قیف وب',
+    title: 'طراحی بوم لندینگ سریع برای ترافیک بایو اینستاگرام',
+    summary: 'انتقال کاربر از استوری و ریلز به صفحه فرود تک‌محصولی بدون کندی لود و با اتصال مستقیم به سبد خرید.',
   },
   {
     step: 5,
     sectionId: 'merchandising',
-    articleId: 'channel-mapping',
-    badge: '۰۵ · بازرگانی و کالا',
-    title: 'نگاشت هوشمند کاتالوگ به کانال‌ها',
-    summary: 'تطبیق خودکار دسته‌بندی‌ها و ویژگی‌های محصول برای گوگل، متا و اپلیکیشن Shop.',
+    articleId: 'product-data-mapping-by-channel',
+    badge: '۰۵ · سبد کالا و قیمت‌گذاری',
+    title: 'همگام‌سازی کاتالوگ با ترب، ایمالز، باسلام و دیجی‌کالا',
+    summary: 'تطبیق خودکار قیمت رقابتی، رنگ‌بندی و موجودی پیج اینستاگرام روی تمامی موتورهای جستجوی کالای ایران.',
   },
   {
     step: 6,
     sectionId: 'retail',
-    articleId: 'pos-recognition',
-    badge: '۰۶ · خرده‌فروشی و POS',
-    title: 'شناسایی یکپارچه مشتری در صندوق فروشگاهی',
-    summary: 'اتصال پروفایل Shop Pay، امتیازهای وفاداری و رسید دیجیتال در خریدهای حضوری.',
+    articleId: 'expanded-in-store-customer-recognition',
+    badge: '۰۶ · اومنی‌چنل و شوروم حضوری',
+    title: 'اتصال خریداران اینستاگرام به باشگاه مشتریان حضوری',
+    summary: 'یکپارچه‌سازی شماره موبایل، سابقه خرید دایرکت و فاکتور شوروم برای بازاریابی مجدد پیامکی و افزایش تکرار خرید.',
   },
   {
     step: 7,
     sectionId: 'payments',
-    articleId: 'shopify-protect',
-    badge: '۰۷ · پرداخت‌ها',
-    title: 'سپر هوشمند جلوگیری از تقلب Shopify Protect',
-    summary: 'مسدودسازی خودکار سفارش‌های پرریسک و آماده‌سازی خودکار شواهد دفاعیه بانکی.',
+    articleId: 'stopping-fraud-shopify-protect',
+    badge: '۰۷ · پرداخت، شاپرک و ریسک',
+    title: 'تشخیص فیش جعلی کارت‌به‌کارت و سفارش‌های فیک',
+    summary: 'پالایش هوشمند رسیدهای فتوشاپی در دایرکت و کاهش کنسلی سفارش‌های پرداخت در محل پیش از بسته‌بندی.',
   },
   {
     step: 8,
     sectionId: 'operations',
-    articleId: 'operations-global-map',
-    badge: '۰۸ · عملیات و مدیریت',
-    title: 'نقشه زنده فروش و سلامت فروشگاه',
-    summary: 'پایش لحظه‌ای حجم سفارش‌ها در شهرهای جهان و سلامت عملیاتی کسب‌وکار.',
+    articleId: 'geospatial-clustering-maps',
+    badge: '۰۸ · نقشه تقاضای ایران',
+    title: 'نقشه جغرافیایی تقاضای ۳۱ استان و شاخص شهرها',
+    summary: 'رصد تمرکز سفارش‌ها در تهران، مشهد، اصفهان، شیراز و تبریز به تفکیک دسته کالایی برای هدف‌گیری تبلیغات محلی.',
   },
   {
     step: 9,
     sectionId: 'fulfillment',
-    articleId: 'shop-promise',
-    badge: '۰۹ · ارسال و لجستیک',
-    title: 'تحویل تضمینی Shop Promise و گمرک خودکار',
-    summary: 'نمایش دقیق تاریخ رسیدن مرسوله به خریدار و اتصال مستقیم به تعرفه‌های DHL Express.',
+    articleId: 'shop-promise-badge-conversion',
+    badge: '۰۹ · لجستیک، پست و تیپاکس',
+    title: 'تضمین زمان تحویل و رهگیری خودکار پیامکی مرسوله',
+    summary: 'اتصال مستقیم به پست پیشتاز، تیپاکس و اسنپ‌باکس همراه با نشان تحویل سریع برای جلب اعتماد خریدار اول.',
   },
   {
     step: 10,
     sectionId: 'developer',
-    articleId: 'one-mcp-server',
-    badge: '۱۰ · توسعه‌دهندگان',
-    title: 'سرور یکپارچه One MCP و ابزارهای WebMCP',
-    summary: 'دسترسی استاندارد ایجنت‌ها و اپلیکیشن‌ها به کاتالوگ جهانی، حساب‌ها و جریان پرداخت.',
+    articleId: 'shop-dev-for-builders',
+    badge: '۱۰ · داده‌های باز و API',
+    title: 'رادار لحظه‌ای قیمت رقبا و وب‌هوک‌های فروش دایرکت',
+    summary: 'اتصال خط لوله داده، دستیار پاسخ‌گوی دایرکت و API درگاه‌های بانکی برای تیم‌های رشد و فنی فروشگاه.',
   },
 ];
 
@@ -188,10 +188,10 @@ export function buildMarkdownReport(
   activeRoleLabel: string
 ): string {
   const lines: string[] = [
-    '# گزارش قابلیت‌های برگزیده شاپیفای · نسخه پاییز ۲۰۲۶ (Exponential)',
+    '# گزارش استراتژیک پژوهش بازار دیجیتال و اینستاگرام ایران · پاییز ۱۴۰۵',
     '',
-    `- **فیلتر نقش:** ${activeRoleLabel}`,
-    `- **تعداد قابلیت‌ها:** ${items.length}`,
+    `- **گروه مخاطب:** ${activeRoleLabel}`,
+    `- **تعداد شاخص‌ها و راهکارهای منتخب:** ${items.length}`,
     '',
     '---',
     '',
@@ -199,7 +199,7 @@ export function buildMarkdownReport(
 
   items.forEach((item, idx) => {
     lines.push(`### ${idx + 1}. ${item.title}`);
-    lines.push(`**بخش:** ${item.sectionNumber} ${item.sectionTitle}`);
+    lines.push(`**حوزه:** ${item.sectionNumber} ${item.sectionTitle}`);
     lines.push('');
     lines.push(item.summary);
     lines.push('');

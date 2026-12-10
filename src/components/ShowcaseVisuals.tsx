@@ -28,7 +28,7 @@ interface ShowcaseVisualProps {
 export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) => {
   const [mapZoom, setMapZoom] = useState(1);
   const [mapCategory, setMapCategory] = useState<'all' | 'apparel' | 'beauty' | 'home'>('all');
-  const [selectedCity, setSelectedCity] = useState<string>('نیویورک · ۲۴۸٬۴۰۰ دلار');
+  const [selectedCity, setSelectedCity] = useState<string>('تهران · ۲٬۴۸۰ میلیون تومان');
   const [fraudRange, setFraudRange] = useState<'7d' | '30d' | '90d'>('30d');
   const [hoveredBarIdx, setHoveredBarIdx] = useState<number | null>(null);
   const [socksAdded, setSocksAdded] = useState(false);
@@ -37,45 +37,49 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
   const [simRunCount, setSimRunCount] = useState(0);
   const [trafficSplit, setTrafficSplit] = useState<25 | 50 | 75>(75);
 
-  // 1. Shopify Protect Shield + Interactive Fraud Analytics Chart with Bar Tooltip (Section 06 Payments)
+  // 1. Fake Receipt & Order Risk Shield + Interactive Chart with Bar Tooltip (Section 06 Payments)
   if (kind === 'shopify-protect-shield') {
     const datasets: Record<
       '7d' | '30d' | '90d',
-      { total: string; delta: string; bars: { pct: number; label: string; blockedUsd: string; orders: number; tds: number }[] }
+      {
+        total: string;
+        delta: string;
+        bars: { pct: number; label: string; blockedToman: string; orders: number; otp: number }[];
+      }
     > = {
       '7d': {
-        total: '۹۴۲.۱۰ دلار',
-        delta: '+۲.۸٪',
+        total: '۴۲٬۸۰۰٬۰۰۰ تومان',
+        delta: '+۳.۲٪',
         bars: [
-          { pct: 45, label: 'شنبه', blockedUsd: '۹۸ دلار', orders: 4, tds: 2 },
-          { pct: 58, label: 'یکشنبه', blockedUsd: '۱۳۴ دلار', orders: 6, tds: 3 },
-          { pct: 49, label: 'دوشنبه', blockedUsd: '۱۱۲ دلار', orders: 5, tds: 2 },
-          { pct: 66, label: 'سه‌شنبه', blockedUsd: '۱۴۶ دلار', orders: 7, tds: 3 },
-          { pct: 74, label: 'چهارشنبه', blockedUsd: '۱۶۲ دلار', orders: 8, tds: 4 },
-          { pct: 62, label: 'پنج‌شنبه', blockedUsd: '۱۲۸ دلار', orders: 6, tds: 2 },
-          { pct: 81, label: 'جمعه', blockedUsd: '۱۶۲ دلار', orders: 9, tds: 4 },
+          { pct: 45, label: 'شنبه', blockedToman: '۴.۶ میلیون تومان', orders: 4, otp: 2 },
+          { pct: 58, label: 'یکشنبه', blockedToman: '۶.۱ میلیون تومان', orders: 6, otp: 3 },
+          { pct: 49, label: 'دوشنبه', blockedToman: '۵.۲ میلیون تومان', orders: 5, otp: 2 },
+          { pct: 66, label: 'سه‌شنبه', blockedToman: '۶.۸ میلیون تومان', orders: 7, otp: 3 },
+          { pct: 74, label: 'چهارشنبه', blockedToman: '۷.۵ میلیون تومان', orders: 8, otp: 4 },
+          { pct: 62, label: 'پنج‌شنبه', blockedToman: '۵.۹ میلیون تومان', orders: 6, otp: 2 },
+          { pct: 81, label: 'جمعه', blockedToman: '۶.۷ میلیون تومان', orders: 9, otp: 4 },
         ],
       },
       '30d': {
-        total: '۳٬۰۶۰.۵۰ دلار',
-        delta: '+۴.۰٪',
+        total: '۱۳۸٬۵۰۰٬۰۰۰ تومان',
+        delta: '+۴.۸٪',
         bars: [38, 52, 44, 71, 63, 84, 58, 92, 69, 77, 88, 96].map((pct, i) => ({
           pct,
           label: `بازه ${i + 1}`,
-          blockedUsd: `${Math.round(pct * 3.8)} دلار`,
+          blockedToman: `${(pct * 0.19).toFixed(1)} میلیون تومان`,
           orders: Math.max(3, Math.round(pct / 8)),
-          tds: Math.max(1, Math.round(pct / 22)),
+          otp: Math.max(1, Math.round(pct / 22)),
         })),
       },
       '90d': {
-        total: '۹٬۸۴۰.۲۰ دلار',
-        delta: '+۶.۴٪',
+        total: '۴۱۲٬۹۰۰٬۰۰۰ تومان',
+        delta: '+۷.۱٪',
         bars: [32, 46, 61, 55, 78, 82, 74, 95, 86, 91, 89, 98].map((pct, i) => ({
           pct,
           label: `هفته ${i + 1}`,
-          blockedUsd: `${Math.round(pct * 11.4)} دلار`,
+          blockedToman: `${(pct * 0.54).toFixed(1)} میلیون تومان`,
           orders: Math.max(6, Math.round(pct / 3.5)),
-          tds: Math.max(2, Math.round(pct / 12)),
+          otp: Math.max(2, Math.round(pct / 12)),
         })),
       },
     };
@@ -87,7 +91,7 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           <div className="relative border border-white/15 bg-[#041d10] p-3.5 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-white/70">
-              <span>پرداخت‌های پرریسک مسدودشده بر اساس ارزش و تعداد</span>
+              <span>فیش‌های جعلی و سفارش‌های پرریسک مسدودشده (ارزش تومانی)</span>
               <div className="flex items-center gap-1 border border-white/15 bg-black/25 p-0.5">
                 {(
                   [
@@ -116,13 +120,13 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
             </div>
             <div className="mt-2 flex items-baseline justify-between gap-2.5 tabular-nums">
               <div className="flex items-baseline gap-2.5">
-                <span className="text-xl font-semibold text-white">{active.total}</span>
+                <span className="text-lg font-semibold text-white sm:text-xl">{active.total}</span>
                 <span className="text-xs text-emerald-300">{active.delta}</span>
               </div>
               {activeBar ? (
                 <div className="border border-emerald-300/35 bg-[#021209] px-2 py-1 text-[10px] text-emerald-100">
-                  {activeBar.label}: <strong className="text-white">{activeBar.blockedUsd}</strong> ·{' '}
-                  {activeBar.orders} سفارش · {activeBar.tds} مورد 3DS
+                  {activeBar.label}: <strong className="text-white">{activeBar.blockedToman}</strong> ·{' '}
+                  {activeBar.orders} سفارش · {activeBar.otp} تایید OTP
                 </div>
               ) : (
                 <span className="text-[10px] text-white/45">روی ستون‌ها حرکت کنید</span>
@@ -138,7 +142,7 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
                   <button
                     key={i}
                     type="button"
-                    aria-label={`${bar.label}: ${bar.blockedUsd}`}
+                    aria-label={`${bar.label}: ${bar.blockedToman}`}
                     onMouseEnter={() => setHoveredBarIdx(i)}
                     onFocus={() => setHoveredBarIdx(i)}
                     className={`flex h-full flex-1 cursor-pointer flex-col items-center justify-end gap-0.5 outline-none transition-opacity ${
@@ -162,17 +166,17 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
               })}
             </div>
             <div className="mt-1.5 flex justify-between text-[10px] text-white/55 tabular-nums">
-              <span>مرداد</span>
-              <span>شهریور</span>
               <span>مهر</span>
               <span>آبان</span>
+              <span>آذر</span>
+              <span>دی</span>
             </div>
             <div className="mt-2.5 flex flex-wrap gap-4 text-[10px] text-white/75">
               <span className="flex items-center gap-1.5">
-                <span className="inline-block h-2 w-2 bg-emerald-400" /> مسدودشده توسط شاپیفای
+                <span className="inline-block h-2 w-2 bg-emerald-400" /> مسدودشده (فیش جعلی و ریسک)
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="inline-block h-2 w-2 bg-amber-300/70" /> عدم تکمیل 3D Secure
+                <span className="inline-block h-2 w-2 bg-amber-300/70" /> نیازمند احراز پیامکی (OTP)
               </span>
             </div>
           </div>
@@ -212,7 +216,7 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
             </svg>
             <div className="mt-1 flex items-center gap-1.5 text-[11px] text-emerald-300">
               <ShieldCheck className="h-3.5 w-3.5" />
-              <span>سپر لحظه‌ای پیش از تایید تراکنش</span>
+              <span>سپر تایید واریز پیش از بسته‌بندی</span>
             </div>
           </div>
         </div>
@@ -220,15 +224,15 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
     );
   }
 
-  // 2. Interactive Geospatial Bubble Map with Category Filtering (Section 07 Operations)
+  // 2. Interactive Iran Geospatial Demand Map with Category Filtering (Section 07 Operations)
   if (kind === 'geospatial-map') {
     const hubs = [
-      { name: 'نیویورک · ۲۴۸٬۴۰۰ دلار', cx: 235, cy: 64, r: 14, cats: ['all', 'apparel', 'beauty'] },
-      { name: 'سانفرانسیسکو · ۱۸۴٬۱۲۰ دلار', cx: 68, cy: 76, r: 11, cats: ['all', 'apparel', 'home'] },
-      { name: 'تورنتو · ۱۴۲٬۸۹۰ دلار', cx: 205, cy: 52, r: 9.5, cats: ['all', 'home', 'beauty'] },
-      { name: 'شیکاگو · ۱۱۸٬۵۴۰ دلار', cx: 168, cy: 65, r: 8.5, cats: ['all', 'apparel'] },
-      { name: 'آستین · ۹۴٬۲۱۰ دلار', cx: 145, cy: 105, r: 7.5, cats: ['all', 'home'] },
-      { name: 'لندن · ۱۶۶٬۳۰۰ دلار', cx: 318, cy: 54, r: 10, cats: ['all', 'beauty', 'apparel'] },
+      { name: 'تهران · ۲٬۴۸۰ میلیون تومان', cx: 185, cy: 52, r: 14.5, cats: ['all', 'apparel', 'beauty', 'home'] },
+      { name: 'مشهد · ۹۴۲ میلیون تومان', cx: 318, cy: 48, r: 11, cats: ['all', 'apparel', 'home'] },
+      { name: 'اصفهان · ۸۱۵ میلیون تومان', cx: 196, cy: 84, r: 10, cats: ['all', 'home', 'beauty'] },
+      { name: 'شیراز · ۶۷۰ میلیون تومان', cx: 208, cy: 118, r: 9.5, cats: ['all', 'beauty', 'apparel'] },
+      { name: 'تبریز · ۵۳۸ میلیون تومان', cx: 102, cy: 36, r: 8.5, cats: ['all', 'apparel'] },
+      { name: 'اهواز · ۴۲۵ میلیون تومان', cx: 138, cy: 106, r: 7.5, cats: ['all', 'home'] },
     ];
     const visibleHubs = hubs.filter((h) => h.cats.includes(mapCategory));
 
@@ -292,9 +296,9 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
             className="h-full w-full transition-transform duration-200"
           >
             <path
-              d="M25,45 Q90,25 180,45 T350,40 M20,90 Q120,75 240,100 T360,85"
-              fill="none"
-              stroke="rgba(255,255,255,0.08)"
+              d="M55,32 L135,24 L210,36 L325,28 L345,76 L290,126 L185,134 L118,112 L75,68 Z"
+              fill="rgba(255,255,255,0.03)"
+              stroke="rgba(255,255,255,0.14)"
               strokeWidth="1"
             />
             {visibleHubs.map((hub) => {
@@ -329,22 +333,22 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
     );
   }
 
-  // 3. Universal Checkout + Shop UI (Section 08 Shop)
+  // 3. Universal Instagram & Multi-Page Checkout UI (Section 08 Instagram Ecosystem)
   if (kind === 'universal-checkout' || kind === 'shop-cart-sync' || kind === 'shop-brand-sync') {
     return (
       <div className="flex flex-col gap-3 border border-white/15 bg-[#24033a] p-4 text-white">
         <div className="flex items-center justify-between border-b border-white/15 pb-2 text-xs text-white/75">
           <span className="flex items-center gap-1.5">
             <ShoppingBag className="h-3.5 w-3.5 text-purple-300" />
-            سبد خرید یکپارچه Shop (۳ فروشگاه)
+            سبد خرید تجمیعی پیج‌های اینستاگرام (۳ برند ایرانی)
           </span>
-          <span>پرداخت تک‌کلیک Shop Pay</span>
+          <span>پرداخت یک‌کلیک شاپرک</span>
         </div>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           {[
-            { brand: 'Cocotte', item: 'قابلمه چدنی ۴.۵ لیتری', price: '۱۶۸ دلار' },
-            { brand: 'Vesna', item: 'رومیزی کتان بافت دست', price: '۵۴ دلار' },
-            { brand: 'کلکسیون Editions', item: 'جوراب‌های Exponential', price: '۱۸ دلار' },
+            { brand: 'گالری چرم آرا', item: 'کیف دوشی چرم طبیعی', price: '۲٬۴۵۰٬۰۰۰ تومان' },
+            { brand: 'سرامیک بامداد', item: 'ست دو تکه ماگ دست‌ساز', price: '۶۸۰٬۰۰۰ تومان' },
+            { brand: 'استودیو پوشاک سرو', item: 'هودی دورس پاییزی', price: '۱٬۳۹۰٬۰۰۰ تومان' },
           ].map((row) => (
             <div key={row.brand} className="border border-white/15 bg-white/5 p-2.5">
               <div className="text-[11px] text-purple-200">{row.brand}</div>
@@ -354,20 +358,20 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
           ))}
         </div>
         <div className="flex items-center justify-between pt-1">
-          <span className="text-xs text-white/80 tabular-nums">مجموع ترکیبی: ۲۴۰ دلار</span>
+          <span className="text-xs text-white/80 tabular-nums">مجموع سبد خرید: ۴٬۵۲۰٬۰۰۰ تومان</span>
           <button
             type="button"
             onClick={() => setSocksAdded((v) => !v)}
             className="cursor-pointer bg-[#5a31f4] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#6b46fa]"
           >
-            {socksAdded ? 'پرداخت با Shop Pay تایید شد ✓' : 'پرداخت با Shop Pay'}
+            {socksAdded ? 'پرداخت امن شاپرک تایید شد ✓' : 'تسویه یک‌کلیک با شاپرک'}
           </button>
         </div>
       </div>
     );
   }
 
-  // 4. Developer CLI / Code Panels
+  // 4. Iranian Market Research APIs / Scrapers / CLI Panels (Section 11 Technical Tools)
   if (
     kind === 'one-mcp-terminal' ||
     kind === 'cli-store-preview' ||
@@ -377,49 +381,49 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
   ) {
     const snippets: Record<string, { cmd: string; lines: string[]; status: string }> = {
       'one-mcp-terminal': {
-        cmd: '$ npx @shopify/shop-mcp search "espresso machine"',
+        cmd: '$ npx @bazarnama/market-mcp scan --niche "اکسسوری چرمی" --city tehran',
         lines: [
-          '✓ متصل به کاتالوگ جهانی شاپیفای (۱ میلیارد+ کالا)',
-          '✓ توکن احراز هویت Shop تایید شد · رتبه‌بندی شخصی فعال',
-          '→ ۴۲ مورد منطبق یافت شد · تسویه یک‌کلیک Shop Pay آماده',
+          '✓ متصل به شاخص قیمت ترب، دیجی‌کالا و ۱٬۴۰۰ پیج فعال اینستاگرام',
+          '✓ میانه قیمت رقبا: ۱٬۸۵۰٬۰۰۰ تومان · رشد تقاضای فصلی: +۳۴٪',
+          '→ پیشنهاد حاشیه سود بهینه و ساعات اوج انتشار ریلز استخراج شد',
         ],
-        status: 'shop.dev · MCP',
+        status: 'market-radar · MCP',
       },
       'cli-store-preview': {
-        cmd: '$ shopify store create --preview',
+        cmd: '$ bazarnama landing create --bio-link "autumn-drop"',
         lines: [
-          '✓ آماده‌سازی محیط پیش‌نمایش: preview-89f2.myshopify.com',
-          '✓ کاتالوگ نمونه و قالب Liquid طی ۱.۴ ثانیه بارگذاری شد',
-          '→ هر زمان آماده فروش شدید بدون از دست دادن کار ثبت کنید',
+          '✓ ساخت پیش‌نمایش صفحه فرود سریع: drop-1405.bazarnama.ir',
+          '✓ اتصال مستقیم به درگاه زرین‌پال و انتخاب شهر تیپاکس طی ۱.۲ ثانیه',
+          '→ آماده قرارگیری در بایو اینستاگرام و لینک استوری',
         ],
-        status: 'Shopify CLI',
+        status: 'Bio Landing CLI',
       },
       'security-check-cli': {
-        cmd: '$ shopify app security check --autofix',
+        cmd: '$ bazarnama risk verify-receipts --source instagram-dm',
         lines: [
-          '✓ اسکن ۱۴ مسیر · امضای HMAC و دامنه‌های OAuth تایید شد',
-          '! ۱ توصیه امنیتی: اعمال فهرست IP مجاز روی وب‌هوک ادمین',
-          '✓ اصلاح از طریق AI Toolkit آماده و بررسی مجدد موفق (۰ خطا)',
+          '✓ بررسی متادیتا، فونت و تاریخ ۱۴۲ فیش کارت‌به‌کارت ارسالی',
+          '! ۲ فیش دارای دستکاری فتوشاپی و مغایرت زمان شبا شناسایی شد',
+          '✓ تایید خودکار با پیامک بانکی تکمیل شد (۰ ارسال اشتباه)',
         ],
-        status: 'امنیت AI Toolkit',
+        status: 'سپر تایید واریز',
       },
       'hydrogen-cli': {
-        cmd: '$ npm create @shopify/hydrogen@latest --template vercel',
+        cmd: '$ npm create @bazarnama/storefront@latest --gateway zarinpal',
         lines: [
-          '✓ نصب بسته @shopify/hydrogen-sdk همراه مهارت‌های ایجنت',
-          '✓ اتصال حساب کاربری و جستجوی پیش‌بینانه پیکربندی شد',
-          '→ آماده استقرار یک‌کلیک روی شبکه Vercel Edge',
+          '✓ نصب ماژول جستجوی فارسی، درگاه شاپرک و کد تخفیف اینفلوئنسر',
+          '✓ بهینه‌سازی سرعت باز شدن درون مرورگر داخلی اینستاگرام (In-App)',
+          '→ آماده استقرار و تست کمپین‌های با ترافیک بالا',
         ],
-        status: 'Hydrogen SDK',
+        status: 'Storefront SDK',
       },
       'liquid-theme-arch': {
-        cmd: '{% section "cocotte-hero" with typed_contract: true %}',
+        cmd: '<ProductLanding campaign="yalda-1405" rtl={true} />',
         lines: [
-          'block.settings.heading: String!',
-          'class="grid grid-cols-12 gap-4 text-white" // Tailwind',
-          '→ به‌روزرسانی جزئی بخش در ۱۸ میلی‌ثانیه ارسال شد',
+          'metrics.conversionRate: 4.8% (+1.9% نسبت به سفارش دایرکت)',
+          'className="grid grid-cols-12 gap-4 text-white" // Tailwind RTL',
+          '→ بارگذاری کامل زیر ۶۰۰ میلی‌ثانیه روی اینترنت موبایل ۴G',
         ],
-        status: 'Liquid + Tailwind',
+        status: 'RTL + Tailwind',
       },
     };
     const data = snippets[kind] ?? snippets['one-mcp-terminal'];
@@ -447,7 +451,7 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
     );
   }
 
-  // 5. Agentic Skill & AI Checkout Chat Previews (Section 01)
+  // 5. Market Discovery & AI Buyer Research Previews (Section 01)
   if (
     kind === 'shop-skill-chat' ||
     kind === 'shop-pay-agents' ||
@@ -462,32 +466,32 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
             <span className="flex items-center gap-1.5">
               <MessageSquare className="h-3.5 w-3.5" />
               {kind === 'knowledge-base'
-                ? 'پایگاه دانش · اطلاعات کسب‌وکار'
+                ? 'پاسخ‌گوی هوشمند دایرکت و سوالات متداول'
                 : kind === 'digital-products'
-                  ? 'محصول دیجیتال · پیش‌نویس هوشمند'
+                  ? 'فروش دوره، پکیج آموزشی و فایل دیجیتال'
                   : kind === 'product-sourcing'
-                    ? 'تامین کالا · Shopify Collective'
-                    : 'ChatGPT · Claude · Muse · shop.md'}
+                    ? 'تامین عمده از بازار بزرگ، چین و دبی'
+                    : 'تحلیل بازار · اینستاگرام · ChatGPT · ترب'}
             </span>
             <span className="text-emerald-300">همگام‌سازی‌شده</span>
           </div>
           <div className="mt-3 space-y-2 text-xs">
             <div className="border border-white/10 bg-white/5 px-2.5 py-1.5 text-white/85">
               {kind === 'knowledge-base'
-                ? '«زمان‌های ارسال، شرایط گارانتی و سیاست مرجوعی ۳۰ روزه در تمام دستیارها همگام شد.»'
+                ? '«هزینه پست پیشتاز، زمان ارسال تهران و شرایط تعویض سایز ۷ روزه به دستیار دایرکت متصل شد.»'
                 : kind === 'digital-products'
-                  ? '«از فایل fall-lookbook.pdf محصولی با قیمت ۲۴ دلار و لینک دانلود آنی بساز.»'
+                  ? '«از فایل پترن مانتو پاییزی با قیمت ۴۹۰ هزار تومان لینک خرید و تحویل تلگرامی بساز.»'
                   : kind === 'product-sourcing'
-                    ? '«فنجان‌های اسپرسو سرامیکی را از تامین‌کنندگان تاییدشده Collective وارد کاتالوگ کن.»'
-                    : '«یک قابلمه چدنی مینیمال زیر ۱۸۰ دلار پیدا کن و با Shop Pay تسویه کن.»'}
+                    ? '«ماگ‌های سرامیکی با حاشیه سود بالای ۴۵٪ را از عمده‌فروشان تاییدشده استعلام کن.»'
+                    : '«ترندهای پرفروش ست هدیه یلدا زیر ۱.۵ میلیون تومان در اینستاگرام و ترب را مقایسه کن.»'}
             </div>
             <div className="flex items-center justify-between border border-cyan-300/30 bg-cyan-400/10 px-2.5 py-1.5 text-xs text-cyan-100">
               <span>
                 {kind === 'digital-products'
-                  ? 'لینک اشتراک آماده · تحویل خودکار'
+                  ? 'تحویل آنی تلگرام/وب · تسویه زرین‌پال'
                   : kind === 'knowledge-base'
-                    ? '۴۲ سیاست فروشگاه تایید شد'
-                    : '۳ پیشنهاد برگزیده · تسویه فوری Shop Pay'}
+                    ? '۴۲ پاسخ استاندارد دایرکت تایید شد'
+                    : '۳ نیچ کم‌رقابت با تقاضای بالا شناسایی شد'}
               </span>
               <Check className="h-3.5 w-3.5 text-emerald-300" />
             </div>
@@ -495,40 +499,40 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
         </div>
         <div className="flex flex-col justify-between border border-white/15 bg-white p-3 text-[#0b1338] sm:col-span-5">
           <div className="flex items-center justify-between text-[11px] text-slate-500">
-            <span>{kind === 'product-sourcing' ? 'تامین Collective' : 'کیف‌پول هوشمند'}</span>
-            <span className="font-semibold text-[#5a31f4]">Shop Pay</span>
+            <span>{kind === 'product-sourcing' ? 'برآورد سود خالص' : 'تحلیل فرصت بازار'}</span>
+            <span className="font-semibold text-[#5a31f4]">بازارنما AI</span>
           </div>
           <div className="my-2 flex items-center justify-between border-y border-slate-200 py-2">
             <div>
               <div className="text-xs font-semibold">
                 {kind === 'digital-products'
-                  ? 'کتابچه دیجیتال پاییز PDF'
+                  ? 'پکیج آموزشی و الگوی طراحی'
                   : kind === 'knowledge-base'
-                    ? 'گراف سیاست‌های فروشگاه'
-                    : 'قابلمه چدنی Cocotte'}
+                    ? 'پایگاه دانش دایرکت پیج'
+                    : 'پک هدیه چرم و قهوه'}
               </div>
               <div className="text-[11px] text-slate-500">
-                {kind === 'knowledge-base' ? 'ChatGPT · Gemini · Claude' : 'ارسال رایگان · تاییدشده'}
+                {kind === 'knowledge-base' ? 'اینستاگرام · تلگرام · واتس‌اپ' : 'امتیاز تقاضا: ۸۹/۱۰۰ · رقابت متوسط'}
               </div>
             </div>
             <span className="font-mono text-xs font-semibold tabular-nums">
-              {kind === 'digital-products' ? '$24' : kind === 'knowledge-base' ? '100%' : '$168'}
+              {kind === 'digital-products' ? '۴۹۰ت' : kind === 'knowledge-base' ? '100%' : '۱.۳م'}
             </span>
           </div>
           <div className="bg-[#5a31f4] py-1.5 text-center text-xs font-medium text-white">
-            {kind === 'product-sourcing' ? 'افزودن به کاتالوگ' : 'تایید با یک لمس'}
+            {kind === 'product-sourcing' ? 'افزودن به سبد تامین' : 'ذخیره در گزارش بازار'}
           </div>
         </div>
       </div>
     );
   }
 
-  // 6. Sidekick Automations & Step-by-Step Interactive SimGym A/B Simulator (Section 02)
+  // 6. Step-by-Step Interactive Campaign & Funnel Simulator (Section 02)
   if (kind === 'sidekick-workflow' || kind === 'sidekick-simgym' || kind === 'sidekick-guidance') {
     const scenarioData = {
-      express: { label: 'دکمه خرید سریع', baseCvr: 3.1, lift: 11.4 },
-      shipping: { label: 'نوار ارسال رایگان', baseCvr: 3.1, lift: 14.2 },
-      onepage: { label: 'چیدمان تک‌صفحه‌ای', baseCvr: 3.1, lift: 16.8 },
+      express: { label: 'ربات کلمه کلیدی دایرکت', baseCvr: 2.8, lift: 14.5 },
+      shipping: { label: 'ارسال رایگان بالای ۱.۵ م ت', baseCvr: 2.8, lift: 18.2 },
+      onepage: { label: 'لندینگ تک‌محصولی بایو', baseCvr: 2.8, lift: 22.4 },
     }[simScenario];
 
     const cvrLift = (scenarioData.lift + simRunCount * 0.9).toFixed(1);
@@ -539,14 +543,14 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-2.5 text-purple-200">
           <span className="flex items-center gap-1.5">
             <Sparkles className="h-3.5 w-3.5" />
-            سایدکیک · {kind === 'sidekick-simgym' ? 'شبیه‌ساز مرحله‌به‌مرحله A/B (SimGym)' : 'سازنده جریان کار'}
+            دستیار بازار · {kind === 'sidekick-simgym' ? 'شبیه‌ساز مرحله‌به‌مرحله کمپین A/B (SimGym)' : 'طراح قیف فروش اینستاگرام'}
           </span>
           <div className="flex flex-wrap items-center gap-1.5">
             {(
               [
-                { id: 'express', label: 'خرید سریع' },
+                { id: 'express', label: 'دایرکت خودکار' },
                 { id: 'shipping', label: 'ارسال رایگان' },
-                { id: 'onepage', label: 'تک‌صفحه‌ای' },
+                { id: 'onepage', label: 'لندینگ بایو' },
               ] as const
             ).map((sc) => (
               <button
@@ -573,7 +577,7 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
             {
               num: 1 as const,
               step: '۰۱. انتخاب سناریو',
-              desc: `${scenarioData.label} · ${2000 + simRunCount * 500} خریدار مصنوعی`,
+              desc: `${scenarioData.label} · ${2000 + simRunCount * 500} مخاطب هدف ایرانی`,
             },
             {
               num: 2 as const,
@@ -613,7 +617,7 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-2.5">
           <div className="flex flex-1 items-center gap-3 text-[11px]">
-            <span className="text-white/70">نتیجه شبیه‌سازی:</span>
+            <span className="text-white/70">پیش‌بینی رشد تبدیل:</span>
             <div className="flex flex-1 items-center gap-2">
               <div className="h-2 flex-1 overflow-hidden bg-white/15">
                 <div
@@ -645,7 +649,7 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
     );
   }
 
-  // 7. Online / Canvas / Rollouts with Interactive Traffic Split (Section 03)
+  // 7. Landing / Bio Link / Rollouts Traffic Split (Section 03)
   if (kind === 'canvas-editor' || kind === 'rollouts-schedule' || kind === 'shopify-inbox') {
     return (
       <div className="border border-white/15 bg-[#53002b] p-4 text-xs text-white">
@@ -653,17 +657,17 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
           <span className="flex items-center gap-1.5">
             <Layers className="h-3.5 w-3.5" />
             {kind === 'rollouts-schedule'
-              ? 'Rollouts · تقسیم ترافیک آزمون'
+              ? 'Rollouts · تقسیم ترافیک استوری و لینک بایو'
               : kind === 'shopify-inbox'
-                ? 'Shopify Inbox · دستیار ویترین'
-                : 'Canvas · ویرایشگر بصری کل فروشگاه'}
+                ? 'چت آنلاین · اتصال به دایرکت و واتس‌اپ'
+                : 'Canvas · ویرایشگر بصری لندینگ‌پبج موبایلی'}
           </span>
           <span className="text-emerald-300">همگام‌سازی زنده</span>
         </div>
         <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-12">
           <div className="border border-white/15 bg-black/25 p-2.5 sm:col-span-7">
             <div className="flex items-center justify-between text-[11px] text-white/70">
-              <span>{kind === 'rollouts-schedule' ? 'آزمایش B · صفحه اول جدید' : 'سهم نمایش زنده'}</span>
+              <span>{kind === 'rollouts-schedule' ? 'آزمایش B · لندینگ بدون نیاز به ثبت‌نام' : 'سهم ترافیک ورودی'}</span>
               <div className="flex gap-1">
                 {([25, 50, 75] as const).map((pct) => (
                   <button
@@ -691,17 +695,17 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
               <span className="font-mono text-xs font-semibold tabular-nums">{trafficSplit}%</span>
             </div>
             <div className="mt-2.5 flex gap-2 text-[11px] text-white/75">
-              <span>صفحه خانه</span>
+              <span>لینک بایو</span>
               <span>·</span>
-              <span>محصول</span>
+              <span>معرفی محصول</span>
               <span>·</span>
-              <span>سبد خرید</span>
+              <span>تسویه فوری</span>
             </div>
           </div>
           <div className="flex flex-col justify-between border border-white/15 bg-black/25 p-2.5 sm:col-span-5">
-            <span className="text-[11px] text-pink-200">وضعیت ویترین</span>
+            <span className="text-[11px] text-pink-200">عملکرد مرورگر اینستاگرام</span>
             <span className="text-sm font-medium text-white">
-              {kind === 'shopify-inbox' ? 'پاسخ‌گویی خودکار سایز و ارسال' : 'بدون تداخل کد قالب'}
+              {kind === 'shopify-inbox' ? 'پاسخ خودکار قیمت، سایز و موجودی' : 'لود زیر ۶۰۰ms بدون خروج از اپ'}
             </span>
           </div>
         </div>
@@ -709,7 +713,7 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
     );
   }
 
-  // 8. Merchandising & Catalog Mapping / Variants (Section 04)
+  // 8. Merchandising & Channel Price Mapping (Section 04)
   if (
     kind === 'channel-mapping' ||
     kind === 'multi-source-collections' ||
@@ -722,15 +726,15 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
         <div className="flex items-center justify-between border-b border-white/15 pb-2 text-orange-200">
           <span className="flex items-center gap-1.5">
             <Sliders className="h-3.5 w-3.5" />
-            موتور کاتالوگ · {title}
+            کاتالوگ و پایش قیمت · {title}
           </span>
-          <span className="tabular-nums">۱۲٬۴۸۰ قلم کالا</span>
+          <span className="tabular-nums">۱۲٬۴۸۰ قلم کالای رصدشده</span>
         </div>
         <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
           {[
-            { k: 'نگاشت کانال‌ها', v: 'Meta · Google · Shop' },
-            { k: 'ماتریس متغیرها', v: 'رنگ × سایز · رسانه' },
-            { k: 'تاخیر همگام‌سازی', v: 'کمتر از ۱۴۰ میلی‌ثانیه' },
+            { k: 'کانال‌های متصل', v: 'ترب · دیجی‌کالا · باسلام' },
+            { k: 'ماتریس تنوع', v: 'رنگ × سایز · عکس و ریلز' },
+            { k: 'به‌روزرسانی قیمت رقبا', v: 'هر ۵ دقیقه خودکار' },
           ].map((row) => (
             <div key={row.k} className="border border-white/15 bg-black/25 p-2.5">
               <div className="text-[11px] text-orange-200/75">{row.k}</div>
@@ -742,39 +746,39 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
     );
   }
 
-  // 9. Retail POS Panels (Section 05)
+  // 9. Omnichannel Showroom & Retail POS (Section 05)
   if (kind === 'pos-recognition' || kind === 'pos-stock-counts' || kind === 'pos-recent-carts') {
     return (
       <div className="border border-white/15 bg-[#03136b] p-4 text-xs text-white">
         <div className="flex items-center justify-between border-b border-white/15 pb-2 text-sky-200">
           <span className="flex items-center gap-1.5">
             <CreditCard className="h-3.5 w-3.5" />
-            Shopify POS · شعبه مرکزی
+            صندوق فروشگاهی و شوروم · شعبه ولیعصر تهران
           </span>
-          <span className="text-emerald-300">ترمینال متصل</span>
+          <span className="text-emerald-300">متصل به انبار آنلاین</span>
         </div>
         <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
           <div className="border border-white/15 bg-black/25 p-2.5">
             <div className="text-[11px] text-white/65">
               {kind === 'pos-stock-counts'
-                ? 'شمارش زمان‌بندی‌شده انبار'
+                ? 'انبارگردانی هم‌زمان آنلاین و شعبه'
                 : kind === 'pos-recent-carts'
-                  ? 'سبدهای ذخیره همگام'
-                  : 'شناسایی در پای صندوق'}
+                  ? 'انتقال سفارش دایرکت به صندوق'
+                  : 'باشگاه مشتریان شماره موبایل'}
             </div>
             <div className="mt-1 text-xs font-medium text-white">
               {kind === 'pos-stock-counts'
-                ? 'قفسه A–D · ۴۱۸ از ۴۲۰ قلم اسکن شد'
+                ? '۴۱۸ از ۴۲۰ قلم همگام با موجودی پیج و سایت'
                 : kind === 'pos-recent-carts'
-                  ? '۴ سبد فعال بین صندوق‌ها همگام شد'
-                  : 'مشتری ویژه Shop Pay · رسید دیجیتال و وفاداری متصل'}
+                  ? '۴ سبد نیمه‌کاره دایرکت آماده تحویل حضوری'
+                  : 'خریدار تکراری اینستاگرام · امتیاز وفاداری و ارسال پیامک'}
             </div>
           </div>
           <div className="flex items-center justify-between border border-white/15 bg-black/25 p-2.5">
             <div>
-              <div className="text-[11px] text-white/65">سرعت ثبت تسویه</div>
+              <div className="text-[11px] text-white/65">کسر موجودی هم‌زمان</div>
               <div className="mt-1 font-mono text-base font-semibold text-white tabular-nums">
-                1.2s
+                0.8s
               </div>
             </div>
             <Check className="h-5 w-5 text-emerald-300" />
@@ -784,7 +788,7 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
     );
   }
 
-  // 10. Payments / Tax / Managed Markets / Payouts / Checkout (Section 06)
+  // 10. Iranian Payment Gateways / Installments / COD Verification (Section 06)
   if (
     kind === 'shopify-tax-managed' ||
     kind === 'managed-markets-flow' ||
@@ -800,15 +804,15 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
         <div className="flex items-center justify-between border-b border-white/15 pb-2 text-emerald-200">
           <span className="flex items-center gap-1.5">
             <ShieldCheck className="h-3.5 w-3.5" />
-            شبکه Shopify Payments و مالیات
+            درگاه‌های شاپرک، اقساط و پرداخت کارت‌به‌کارت
           </span>
-          <span className="tabular-nums">۱۳۵+ ارز جهانی</span>
+          <span className="tabular-nums">تسویه خودکار شبا</span>
         </div>
         <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {['Shop Pay', 'iDEAL / Bancontact', 'Klarna / SEPA', 'عوارض پیش‌پرداخت'].map((tile) => (
+          {['درگاه زرین‌پال / شاپرک', 'اقساطی اسنپ‌پی', 'اعتباری تارا و دیجی‌پی', 'تایید هوشمند کارت‌به‌کارت'].map((tile) => (
             <div key={tile} className="border border-white/15 bg-black/25 p-2.5 text-center">
               <div className="text-xs font-medium text-white">{tile}</div>
-              <div className="mt-0.5 text-[10px] text-emerald-300">فعال</div>
+              <div className="mt-0.5 text-[10px] text-emerald-300">فعال و پایدار</div>
             </div>
           ))}
         </div>
@@ -816,7 +820,7 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
     );
   }
 
-  // 11. Fulfillment / DHL / Shipping Markets / Shop Promise (Section 10)
+  // 11. Iranian Logistics / Post Pishtaz / Tipax / SnappBox (Section 10)
   if (
     kind === 'shop-promise-badge' ||
     kind === 'dhl-express-label' ||
@@ -828,83 +832,83 @@ export const ShowcaseVisual: React.FC<ShowcaseVisualProps> = ({ kind, title }) =
         <div className="flex items-center justify-between border-b border-white/15 pb-2 text-emerald-200">
           <span className="flex items-center gap-1.5">
             <Truck className="h-3.5 w-3.5" />
-            ارسال و لجستیک شاپیفای
+            شبکه ارسال ایران · پست پیشتاز، تیپاکس و اسنپ‌باکس
           </span>
-          <span className="text-emerald-300 tabular-nums">۹۹.۴٪ تحویل به‌موقع</span>
+          <span className="text-emerald-300 tabular-nums">۹۸.۶٪ تحویل به‌موقع</span>
         </div>
         <div className="mt-3 flex flex-col justify-between gap-2 border border-white/15 bg-black/25 p-3 sm:flex-row sm:items-center">
           <div>
             <div className="text-[11px] text-emerald-200/80">
               {kind === 'dhl-express-label'
-                ? 'DHL Express بین‌المللی · فاکتور گمرکی متصل'
+                ? 'تیپاکس و ماهکس بین‌شهری · پیامک خودکار کد رهگیری'
                 : kind === 'shop-promise-badge'
-                  ? 'نشان Shop Promise · بازه تحویل تضمینی'
-                  : 'موجودی چندانباره و نرخ شرکت‌های حمل'}
+                  ? 'نشان تحویل ۴۸ ساعته · افزایش اعتماد خریدار اول'
+                  : 'تعرفه‌گذاری پلکانی تهران و شهرستان بر اساس وزن'}
             </div>
             <div className="mt-1 text-sm font-medium text-white">
-              تحویل تضمینی پنج‌شنبه · ترخیص گمرکی خودکار
+              ارسال همان‌روز تهران (پیک) · ۲ روزه شهرستان با پیامک رهگیری
             </div>
           </div>
           <span className="shrink-0 border border-emerald-400/40 bg-emerald-400/15 px-3 py-1 text-xs text-emerald-200">
-            چاپ برچسب
+            صدور برچسب پست
           </span>
         </div>
       </div>
     );
   }
 
-  // 12. Refreshed Dev Dashboard (with engineer gear editorial visual) & Admin Summaries
+  // 12. Analyst Dashboard (with engineer gear portrait) & Marketing Attribution Summaries
   return (
     <div className="border border-white/15 bg-black/35 p-4 text-xs text-white">
       <div className="flex items-center justify-between border-b border-white/15 pb-2 text-white/75">
         <span className="flex items-center gap-1.5">
-          {kind === 'dev-dashboard' || kind === 'app-events-analytics' ? (
+          {kind === 'dev-dashboard' || kind === 'app-events-analytics' || kind === 'marketing-reports' ? (
             <BarChart3 className="h-3.5 w-3.5 text-cyan-300" />
           ) : (
             <FileText className="h-3.5 w-3.5 text-white/80" />
           )}
           <span>
             {kind === 'dev-dashboard'
-              ? 'داشبورد توسعه‌دهندگان · اپلیکیشن‌ها و تسویه'
+              ? 'داشبورد تحلیلگر بازار · پایشگران و APIها'
               : kind === 'admin-refresh'
-                ? 'پنل مدیریت شاپیفای · نسخه پاییز ۲۰۲۶'
+                ? 'میز کار پژوهش بازار · گزارش پاییز ۱۴۰۵'
                 : kind === 'web-mcp-steps'
-                  ? 'WebMCP · ابزارهای ساخت‌یافته ایجنت'
+                  ? 'ربات فروش و گردآورنده داده بازار'
                   : title}
           </span>
         </span>
-        <span className="text-emerald-300">آنلاین</span>
+        <span className="text-emerald-300">به‌روز و فعال</span>
       </div>
       <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
         <div className="border border-white/15 bg-white/5 p-3 sm:col-span-2">
           <div className="text-[11px] text-white/60">
-            {kind === 'dev-dashboard' ? 'نصب‌های فعال اپلیکیشن' : 'خلاصه عملیاتی'}
+            {kind === 'dev-dashboard' ? 'شاخص‌های لحظه‌ای بازار ایران' : 'خلاصه اجرایی'}
           </div>
           <div className="mt-1 text-xs font-medium text-white">{title}</div>
           <div className="mt-2 flex items-center gap-2 text-[11px] text-white/70">
-            <span>نسخه پاییز ۲۰۲۶</span>
+            <span>اطلس پاییز ۱۴۰۵</span>
             <span>·</span>
-            <span>آماده استقرار</span>
+            <span>آماده اجرا در پیج و سایت</span>
           </div>
         </div>
         {kind === 'dev-dashboard' ? (
           <div className="flex items-center gap-3 border border-white/15 bg-white/5 p-2.5">
             <img
               src={engineerGearImg}
-              alt="مهندس شاپیفای با چرخ‌دنده کوکی"
+              alt="تحلیلگر مهندسی بازار دیجیتال ایران"
               referrerPolicy="no-referrer"
               className="h-14 w-11 shrink-0 object-cover object-top"
             />
             <div>
-              <div className="text-[11px] text-white/60">مهندسی پلتفرم</div>
-              <div className="mt-0.5 text-sm font-semibold text-white">پایدار و آماده</div>
+              <div className="text-[11px] text-white/60">مهندسی داده بازار</div>
+              <div className="mt-0.5 text-sm font-semibold text-white">دقیق و عملیاتی</div>
             </div>
           </div>
         ) : (
           <div className="flex flex-col justify-between border border-white/15 bg-white/5 p-3">
-            <span className="text-[11px] text-white/60">وضعیت</span>
-            <span className="text-sm font-semibold text-white">فعال</span>
-            <span className="text-[11px] text-emerald-300">در دسترس هم‌اکنون</span>
+            <span className="text-[11px] text-white/60">وضعیت شاخص</span>
+            <span className="text-sm font-semibold text-white">تاییدشده</span>
+            <span className="text-[11px] text-emerald-300">قابل اجرا در بازار ایران</span>
           </div>
         )}
       </div>

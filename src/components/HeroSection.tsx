@@ -45,7 +45,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {/* Right Monumental Vertical Wordmark + Tagline (Start edge in RTL) */}
         <div className="relative flex shrink-0 items-end justify-between px-2 py-2 lg:w-[192px] lg:flex-row lg:items-end lg:px-0 lg:py-0">
           <div className="writing-sideways-rtl hidden pb-2 text-xs tracking-wide text-white/85 lg:block">
-            هر آنچه برای رشد غیرخطی نیاز دارید
+            هر آنچه برای تحلیل بازار و رشد غیرخطی فروش نیاز دارید
           </div>
 
           <div className="flex items-end gap-3 lg:h-[820px] lg:w-[152px]">
@@ -64,10 +64,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               {/* Mobile horizontal display heading */}
               <div className="block lg:hidden">
                 <div className="text-3xl font-semibold tracking-tight text-white">
-                  رشد نمایی · پاییز ۲۰۲۶
+                  رشد نمایی · پاییز ۱۴۰۵
                 </div>
                 <div className="mt-1 text-xs text-white/80">
-                  هر آنچه برای رشد غیرخطی نیاز دارید
+                  هر آنچه برای تحلیل بازار و رشد غیرخطی فروش نیاز دارید
                 </div>
               </div>
             </h1>
@@ -135,7 +135,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {/* Highlight 1 */}
             <figure className="relative flex min-h-[192px] flex-1 flex-col justify-between overflow-hidden border border-white/20 p-3 text-white">
               <figcaption className="relative z-10 text-xs leading-snug text-white/95">
-                ۱ میلیارد+ محصول در کاتالوگ شاپیفای آماده کشف در کانال‌های هوشمند
+                ۱ میلیون+ کالا و پیج فروشگاهی رصدشده در بازار آنلاین و اینستاگرام ایران
               </figcaption>
               <div className="relative my-1 flex flex-1 items-center justify-center">
                 <svg
@@ -183,10 +183,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {/* Highlight 2 */}
             <figure className="relative flex min-h-[202px] flex-1 flex-col justify-between overflow-hidden border border-white/20 p-3 text-white">
               <figcaption className="relative z-10 text-xs leading-snug text-white/95">
-                ۴۰۰ میلیون+ خریدار دارای حساب Shop Pay
+                ۴۵ میلیون+ خریدار فعال آنلاین و شبکه‌های اجتماعی در ایران
                 <a
                   href="#footer-disclaimer"
-                  aria-label="بر اساس تعداد حساب‌های فعال Shop Pay تا ۳۰ سپتامبر ۲۰۲۶"
+                  aria-label="بر اساس داده‌های پایش خریداران دیجیتال و سوشال کامرس ایران تا پاییز ۱۴۰۵"
                   className="underline decoration-white/40 hover:text-cyan-200"
                 >
                   *
@@ -221,16 +221,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     <rect x="163" y="56" width="6" height="13" rx="2" fill="#e04f26" />
                   </g>
                   <g transform="translate(14, 12)">
-                    <rect x="0" y="0" width="54" height="15" rx="7.5" fill="#ffffff" />
+                    <rect x="0" y="0" width="66" height="15" rx="7.5" fill="#ffffff" />
                     <text
-                      x="27"
+                      x="33"
                       y="10.5"
                       textAnchor="middle"
-                      fontSize="7.5"
+                      fontSize="7"
                       fontFamily="Vazirmatn, sans-serif"
                       fill="#051daa"
                     >
-                      بازارچه Shop
+                      بازار اجتماعی ایران
                     </text>
                   </g>
                 </svg>
@@ -241,7 +241,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <figure className="relative flex min-h-[192px] flex-1 flex-col justify-between overflow-hidden border border-white/20 p-3 text-white">
               <div className="relative z-10 flex items-start justify-between gap-1.5">
                 <figcaption className="text-xs leading-snug text-white/95">
-                  جلوگیری از ۱۲ هزار+ تراکنش پرریسک در هر دقیقه با Shopify Payments
+                  پالایش ۱۲ هزار+ فیش جعلی و سفارش پرریسک در ساعت در سوشال کامرس
                 </figcaption>
                 <button
                   type="button"
@@ -255,7 +255,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
               {fraudInfoOpen && (
                 <div className="relative z-20 mt-1 border border-white/25 bg-[#040a2e] p-2 text-[10px] leading-relaxed text-white/85">
-                  انیمیشن نمایشی جریان پالایش ریسک. آمار بالا ظرفیت لحظه‌ای مقابله با تقلب در پلتفرم است.
+                  انیمیشن نمایشی جریان پالایش ریسک کارت‌به‌کارت و درگاه. آمار بالا شاخص پایش ریسک سوشال کامرس ایران است.
                 </div>
               )}
 
@@ -349,7 +349,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           )}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
           <div className="absolute right-3 bottom-3 left-3 text-xs text-white/90">
-            معماری مهندسی · پاییز ۲۰۲۶
+            معماری داده بازار · پاییز ۱۴۰۵
           </div>
         </div>
 
@@ -357,13 +357,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
             <div className="max-w-2xl">
               <div className="text-xs text-cyan-300">
-                ۰۱. روح مهندسی در نسخه پاییز ۲۰۲۶
+                ۰۱. مهندسی دقیق داده‌های بازار دیجیتال ایران · گزارش ۱۴۰۵
               </div>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white [text-wrap:balance] lg:text-3xl">
-                سازوکارهای دقیق زیرساختی که با یک حرکت، رشد نمایی می‌سازند
+                سازوکارهای دقیق تحلیل بازار و قیف اینستاگرام که فروش نمایی می‌سازند
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-white/80">
-                از چرخ‌دنده‌های کوچک ابزارهای توسعه‌دهندگان تا موتور پرداخت جهانی و عامل‌های خرید هوش مصنوعی؛ تمام ۲۲۲ قابلیت جدید طوری طراحی شده‌اند که پیچیدگی پشت‌صحنه را پنهان کنند و شتاب خالص به فروشگاه بدهند.
+                از چرخ‌دنده‌های کوچک رصد قیمت در ترب و دیجی‌کالا تا اتوماسیون دایرکت اینستاگرام، اعتبارسنجی فیش واریزی و نقشه تقاضای ۳۱ استان ایران؛ تمام ۲۲۲ شاخص و ابزار پژوهشی طوری چیده شده‌اند که مسیر تصمیم‌گیری را شفاف و رشد پیج و فروشگاه را غیرخطی کنند.
               </p>
             </div>
 
@@ -389,7 +389,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 onClick={() => onNavigateToSection('developer')}
                 className="flex cursor-pointer items-center gap-2 bg-white px-4 py-2 text-xs font-medium whitespace-nowrap text-[#051daa] transition hover:bg-white/90"
               >
-                <span>بخش توسعه‌دهندگان</span>
+                <span>داده‌ها و رصدگرهای فنی</span>
                 <ArrowLeft className="h-3.5 w-3.5" />
               </button>
             </div>
@@ -398,10 +398,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           {/* 4-column summary KPI strip cleanly inside wide column */}
           <div className="grid grid-cols-2 gap-3 border-t border-white/15 pt-5 sm:grid-cols-4">
             {[
-              { metric: '۲۲۲', label: 'قابلیت و به‌روزرسانی جدید' },
-              { metric: '۱۱', label: 'حوزه تخصصی پلتفرم' },
-              { metric: '۱B+', label: 'محصول قابل کشف برای AI' },
-              { metric: '۹۹.۹٪', label: 'پایداری تسویه و لجستیک' },
+              { metric: '۲۲۲', label: 'شاخص و ابزار پژوهش بازار' },
+              { metric: '۱۱', label: 'خوشه استراتژیک سوشال کامرس' },
+              { metric: '۳۱ استان', label: 'پوشش نقشه تقاضای ایران' },
+              { metric: '۹۹.۹٪', label: 'دقت پایش قیمت و وضعیت ارسال' },
             ].map((kpi) => (
               <div key={kpi.label} className="border border-white/15 bg-black/20 p-3">
                 <div className="font-mono text-xl font-semibold text-white tabular-nums lg:text-2xl">

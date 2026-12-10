@@ -291,7 +291,7 @@ export default function App() {
   }, [bookmarkedIds, activeRole]);
 
   const activeRoleLabel =
-    USER_ROLES.find((r) => r.id === activeRole)?.label ?? 'همه نقش‌ها';
+    USER_ROLES.find((r) => r.id === activeRole)?.label ?? 'همه فعالان بازار';
 
   const markdownReport = useMemo(
     () => buildMarkdownReport(reportItems, activeRoleLabel),
@@ -303,7 +303,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'shopify-editions-fall26-report.md';
+    a.download = 'iran-ecommerce-market-research-1405.md';
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -560,10 +560,10 @@ export default function App() {
 
               <div className="mt-6 border border-white/15 bg-white/5 p-4 text-xs text-white/80">
                 <div className="text-[11px] font-medium text-white/60">
-                  نمای کلی پیاده‌سازی
+                  کاربرد عملی در بازار ایران
                 </div>
                 <p className="mt-2 leading-relaxed">
-                  این قابلیت بخشی از نسخه پاییز ۲۰۲۶ شاپیفای ({docDrawer.section.title}) است و مستقیماً در پنل مدیریت، POS یا ابزارهای توسعه‌دهندگان در دسترس قرار دارد.
+                  این شاخص بخشی از اطلس پژوهشی بازار دیجیتال و پیج‌های اینستاگرامی ایران ({docDrawer.section.title}) است و مستقیماً در استراتژی فروش، قیف دایرکت، قیمت‌گذاری و لجستیک قابل اجراست.
                 </p>
               </div>
             </div>

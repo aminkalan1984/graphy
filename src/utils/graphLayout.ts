@@ -79,15 +79,15 @@ const HUB_POSITIONS: Record<string, { nx: number; ny: number; accent: string }> 
 };
 
 export const CROSS_SECTION_EDGES: GraphCrossEdge[] = [
-  { fromSectionId: 'agentic', toSectionId: 'developer', label: 'پروتکل UCP و shop.dev' },
-  { fromSectionId: 'agentic', toSectionId: 'shop', label: 'پرداخت درون عامل هوشمند' },
-  { fromSectionId: 'sidekick', toSectionId: 'online', label: 'ویرایش هوشمند بوم فروشگاه' },
-  { fromSectionId: 'sidekick', toSectionId: 'operations', label: 'پرامپت شناور پنل مدیریت' },
-  { fromSectionId: 'retail', toSectionId: 'shop', label: 'رسید دیجیتال و وفاداری' },
-  { fromSectionId: 'retail', toSectionId: 'fulfillment', label: 'همگام‌سازی موجودی POS' },
-  { fromSectionId: 'payments', toSectionId: 'fulfillment', label: 'مدرک تحویل مرسوله' },
-  { fromSectionId: 'developer', toSectionId: 'merchandising', label: 'کاتالوگ و تنوع محصول' },
-  { fromSectionId: 'marketing', toSectionId: 'shop', label: 'کمپین‌های اپلیکیشن Shop' },
+  { fromSectionId: 'agentic', toSectionId: 'developer', label: 'API رصد ترند و کاتالوگ بازار' },
+  { fromSectionId: 'agentic', toSectionId: 'shop', label: 'تبدیل جستجوی AI به سبد اینستاگرام' },
+  { fromSectionId: 'sidekick', toSectionId: 'online', label: 'تست A/B لندینگ بایو و نرخ تبدیل' },
+  { fromSectionId: 'sidekick', toSectionId: 'operations', label: 'هشدار افت فروش و حاشیه سود' },
+  { fromSectionId: 'retail', toSectionId: 'shop', label: 'باشگاه مشتریان دایرکت و شوروم' },
+  { fromSectionId: 'retail', toSectionId: 'fulfillment', label: 'همگام‌سازی موجودی انبار و شعبه' },
+  { fromSectionId: 'payments', toSectionId: 'fulfillment', label: 'تایید واریز و تاییدیه ارسال پست' },
+  { fromSectionId: 'developer', toSectionId: 'merchandising', label: 'پایش لحظه‌ای قیمت ترب و رقبا' },
+  { fromSectionId: 'marketing', toSectionId: 'shop', label: 'انتساب فروش کمپین اینفلوئنسر' },
 ];
 
 /** Deterministic pseudo-random in [0, 1) from string seed */

@@ -126,12 +126,12 @@ export const CommandMenu: React.FC<CommandMenuProps> = ({
             ref={inputRef}
             type="text"
             role="combobox"
-            aria-label="جستجو میان ۲۲۲ ویژگی پاییز ۲۰۲۶"
+            aria-label="جستجو میان ۲۲۲ شاخص و ابزار پژوهش بازار ایران"
             aria-expanded="true"
             aria-controls="command-menu-listbox"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="جستجوی فوری میان ۲۲۲ قابلیت (مثلاً: Shopify Protect، سایدکیک، پرداخت، POS)..."
+            placeholder="جستجوی فوری میان ۲۲۲ شاخص (مثلاً: اینستاگرام، ترب، فیش جعلی، تیپاکس، SimGym)..."
             className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder-white/45 outline-none"
           />
           {query && (

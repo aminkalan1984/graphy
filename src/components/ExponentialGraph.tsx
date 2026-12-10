@@ -355,10 +355,10 @@ export const ExponentialGraph: React.FC<ExponentialGraphProps> = ({
     // Watermark header
     ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
     ctx.font = '500 11px Vazirmatn, sans-serif';
-    ctx.fillText('نسخه‌های شاپیفای · پاییز ۲۰۲۶ (Exponential)', 16, 22);
+    ctx.fillText('بازارنما ایران · اطلس پژوهش بازار و اینستاگرام (پاییز ۱۴۰۵)', 16, 22);
 
     const link = document.createElement('a');
-    link.download = 'shopify-editions-fall26-graph.png';
+    link.download = 'iran-ecommerce-market-graph.png';
     link.href = exportCanvas.toDataURL('image/png');
     link.click();
   }, []);
@@ -1283,7 +1283,7 @@ export const ExponentialGraph: React.FC<ExponentialGraphProps> = ({
         sectionId: hoveredLeaf.sectionId,
         title: hoveredLeaf.title,
         subtitle: hoveredLeaf.summary,
-        badge: hoveredLeaf.subsection || 'به‌روزرسانی پاییز ۲۰۲۶',
+        badge: hoveredLeaf.subsection || 'شاخص پژوهش بازار ۱۴۰۵',
         x: hoveredLeaf.x,
         y: hoveredLeaf.y,
       }
@@ -1292,9 +1292,9 @@ export const ExponentialGraph: React.FC<ExponentialGraphProps> = ({
           sectionId: hoveredHub.sectionId,
           title: `${hoveredHub.number} ${hoveredHub.label}`,
           subtitle: forceMode
-            ? `${hoveredHub.count} قابلیت · برای بازآرایی نیرو بکشید یا برای ورود کلیک کنید.`
-            : `${hoveredHub.count} قابلیت و ابزار جدید در پاییز ۲۰۲۶. برای مشاهده کلیک کنید.`,
-          badge: forceMode ? 'خوشه قابل کشیدن (نیرو-محور)' : 'خوشه بخش',
+            ? `${hoveredHub.count} شاخص و ابزار · برای بازآرایی نیرو بکشید یا کلیک کنید.`
+            : `${hoveredHub.count} شاخص و ابزار پژوهش بازار ایران. برای مشاهده کلیک کنید.`,
+          badge: forceMode ? 'خوشه قابل کشیدن (نیرو-محور)' : 'خوشه مطالعاتی بازار',
           x: hoveredHub.x,
           y: hoveredHub.y,
         }
@@ -1319,7 +1319,7 @@ export const ExponentialGraph: React.FC<ExponentialGraphProps> = ({
       data-component-name="graph"
       dir="ltr"
       role="group"
-      aria-label="گراف تعاملی ۲۲۲ قابلیت پاییز ۲۰۲۶"
+      aria-label="گراف تعاملی ۲۲۲ شاخص بازار دیجیتال و اینستاگرام ایران"
       onPointerMove={handlePointerMove}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}

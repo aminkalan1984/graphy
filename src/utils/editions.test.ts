@@ -72,40 +72,40 @@ test('filterEditionsArticles supports bilingual queries, section filters, and em
       id: '1',
       sectionId: 'payments',
       sectionNumber: '۰۶',
-      sectionTitle: 'پرداخت‌ها',
-      title: 'مسدودسازی تقلب در فروشگاه‌ها با Shopify Protect',
-      summary: 'پیشگیری خودکار از تقلب پیش از ثبت سفارش.',
-      keywords: 'Shopify Protect fraud payments',
+      sectionTitle: 'درگاه پرداخت و امنیت تراکنش',
+      title: 'پالایش فیش‌های جعلی کارت‌به‌کارت و سفارش‌های مشکوک',
+      summary: 'تشخیص اسکرین‌شات‌های جعلی فیش بانکی و تطبیق شاپرک.',
+      keywords: 'فیش جعلی کارت‌به‌کارت تقلب شاپرک پرداخت زرین‌پال fraud',
       featured: true,
     },
     {
       id: '2',
       sectionId: 'agentic',
       sectionNumber: '۰۱',
-      sectionTitle: 'تجارت هوشمند',
-      title: 'مهارت Shop برای هر عامل هوشمند',
-      summary: 'استفاده از shop.md برای کشف محصول و پرداخت.',
-      keywords: 'shop.md agentic ChatGPT Claude',
+      sectionTitle: 'کشف بازار و هوش مصنوعی',
+      title: 'پروتکل shop.md برای خزشگرهای هوشمند و سوشال‌کامرس ایران',
+      summary: 'آماده‌سازی کاتالوگ فروشگاه برای موتورهای جستجو و مقایسه قیمت.',
+      keywords: 'shop.md تورب اینستاگرام سوشال کامرس AI',
       featured: true,
     },
     {
       id: '3',
       sectionId: 'developer',
       sectionNumber: '۱۱',
-      sectionTitle: 'توسعه‌دهندگان',
-      title: 'ابزارهای WebMCP برای کل مسیر خرید',
-      summary: 'ثبت ابزارهای ساخت‌یافته روی فروشگاه.',
+      sectionTitle: 'APIها و مهندسی داده بازار',
+      title: 'استاندارد ابزارهای WebMCP برای جستجو و تکمیل خرید از دایرکت تا درگاه',
+      summary: 'ابزارهای ساختاریافته فروشگاه و استعلام تیپاکس.',
       subsection: 'تجربه‌های هوشمند',
       keywords: 'WebMCP developer',
       featured: false,
     },
   ];
 
-  const fraudResults = filterEditionsArticles(items, 'Shopify Protect');
+  const fraudResults = filterEditionsArticles(items, 'فیش جعلی');
   assert.equal(fraudResults.length, 1);
   assert.equal(fraudResults[0].id, '1');
 
-  const persianResults = filterEditionsArticles(items, 'تقلب');
+  const persianResults = filterEditionsArticles(items, 'شاپرک');
   assert.equal(persianResults.length, 1);
   assert.equal(persianResults[0].id, '1');
 
@@ -190,6 +190,7 @@ import {
   matchesUserRole,
   parseUrlState,
 } from './urlState.ts';
+import { EDITIONS_SECTIONS } from '../data/editionsData.ts';
 
 test('distanceToSegment computes closest point and edge hit distance', () => {
   const hit = distanceToSegment(50, 10, 0, 0, 100, 0);
@@ -223,31 +224,46 @@ test('computeAdaptiveQuality scales ratios dynamically by frame cost and motion 
   assert.equal(computeAdaptiveQuality(2, 'off').ambientRatio, 0);
 });
 
-test('URL state sync, role matcher, guided tour, and markdown report work cleanly', () => {
+test('URL state sync, role matcher, guided tour, and markdown report work cleanly for Iran market suite', () => {
   const qs = buildUrlSearch({
     section: 'payments',
-    feature: 'shopify-protect',
+    feature: 'stopping-fraud-shopify-protect',
     role: 'developer',
     growth: true,
     tourStep: 3,
   });
   const parsed = parseUrlState(qs, '#payments');
   assert.equal(parsed.section, 'payments');
-  assert.equal(parsed.feature, 'shopify-protect');
+  assert.equal(parsed.feature, 'stopping-fraud-shopify-protect');
   assert.equal(parsed.role, 'developer');
   assert.equal(parsed.growth, true);
   assert.equal(parsed.tourStep, 3);
 
   assert.equal(GUIDED_TOUR_STOPS.length, 10);
-  assert.equal(matchesUserRole('developer', { title: 'CLI', summary: 'API' }, 'developer'), true);
-  assert.equal(matchesUserRole('fulfillment', { title: 'برچسب ارسال', summary: 'گمرک' }, 'developer'), false);
+  assert.equal(matchesUserRole('developer', { title: 'خزشگر داده و API', summary: 'پایش ترب' }, 'developer'), true);
+  assert.equal(matchesUserRole('fulfillment', { title: 'برچسب تیپاکس', summary: 'پست پیشتاز' }, 'developer'), false);
+  assert.equal(matchesUserRole('payments', { title: 'فیش جعلی', summary: 'پرداخت اقساطی اسنپ‌پی' }, 'merchant'), true);
 
   const md = buildMarkdownReport(
-    [{ sectionNumber: '۰۶', sectionTitle: 'پرداخت‌ها', title: 'Shopify Protect', summary: 'جلوگیری از تقلب' }],
-    'فروشنده و مدیر'
+    [{ sectionNumber: '۰۶', sectionTitle: 'درگاه پرداخت و امنیت تراکنش', title: 'پالایش فیش جعلی', summary: 'تطبیق شاپرک' }],
+    'فروشنده اینستاگرامی و مدیر'
   );
-  assert.ok(md.includes('Shopify Protect'));
-  assert.ok(md.includes('فروشنده و مدیر'));
+  assert.ok(md.includes('پالایش فیش جعلی'));
+  assert.ok(md.includes('فروشنده اینستاگرامی و مدیر'));
+  assert.ok(md.includes('گزارش استراتژیک پژوهش بازار دیجیتال'));
+});
+
+test('EDITIONS_SECTIONS preserves all 11 sections, 222 items, and valid tour stops', () => {
+  assert.equal(EDITIONS_SECTIONS.length, 11);
+  const totalArticles = EDITIONS_SECTIONS.reduce((acc, s) => acc + s.articles.length, 0);
+  assert.equal(totalArticles, 222);
+
+  const allArticleIds = new Set(EDITIONS_SECTIONS.flatMap((s) => s.articles.map((a) => a.id)));
+  for (const stop of GUIDED_TOUR_STOPS) {
+    if (stop.articleId) {
+      assert.ok(allArticleIds.has(stop.articleId), `Missing tour stop article: ${stop.articleId}`);
+    }
+  }
 });
 
 

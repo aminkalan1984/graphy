@@ -26,7 +26,7 @@ export const GuidedTourOverlay: React.FC<GuidedTourOverlayProps> = ({
     <aside
       dir="rtl"
       role="dialog"
-      aria-label="تور راهنمای ۱۰ قابلیت کلیدی پاییز ۲۰۲۶"
+      aria-label="تور راهنمای ۱۰ شاخص کلیدی بازار ایران (پاییز ۱۴۰۵)"
       className="fixed right-4 bottom-4 left-4 z-40 mx-auto max-w-md border border-cyan-300/45 bg-[#050924]/95 p-4 text-white shadow-2xl backdrop-blur-xl sm:right-6 sm:left-auto"
     >
       <div className="flex items-center justify-between gap-2 border-b border-white/15 pb-2.5">
